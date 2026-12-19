@@ -21,7 +21,9 @@ audio{width:100%;height:44px}
 </style></head><body><main>
 <h1>Narrator voices</h1>
 <p class="line">“In a little town called Kuala Selangor, there is a slow, wide river.”</p>
-<h2 class="grp">ElevenLabs · real narrators</h2>
+<h2 class="grp">Your shortlist · ElevenLabs</h2>
+<div id="sl"></div>
+<h2 class="grp">Other ElevenLabs tests</h2>
 <div id="el"></div>
 <h2 class="grp">Azure</h2>
 <div id="list"></div>
@@ -35,9 +37,15 @@ const v=[
 ["Ada","British · HD","calm, articulate, clear","en-GB-Ada:DragonHDLatestNeural","test_en-GB-Ada_HD.mp3"]];
 const r=a=>a.map(([n,k,t,id,f])=>`<section><h2>${n} <span class="tag">${k}</span></h2><p>${t} · <code>${id}</code></p><audio controls preload="metadata" src="${f}"></audio></section>`).join('');
 document.getElementById('list').innerHTML=r(v);
-document.getElementById('el').innerHTML=r([
-["Jane","British · 50s","professional audiobook reader, nice tone and cadence","RILOU7YmBhvwJGDGjNmP","el_Jane.mp3"],
-["Beatrice","British · mature","warm, rich tone, calm and steady pace","kkPJzQOWz2Oz9cUaEaQd","el_Beatrice.mp3"],
-["Maria Moody","American · 80s","grandmotherly storykeeper, patient pauses","wGcFBfKz5yUQqhqr0mVy","el_MariaMoody.mp3"],
-["Michelle C","British · older","warm, clear, calm and trustworthy","kjru4e3T9JvEN2MRfe3n","el_MichelleC.mp3"]]);
+const E={
+Jane:["Jane","British · 50s","professional audiobook reader, nice tone and cadence","RILOU7YmBhvwJGDGjNmP","el_Jane.mp3"],
+Linda:["Linda","Canadian · older","children's bedtime storyteller, calm, kind, soft steady pacing","prqcFePeALHihEWRj5ll","el_Linda.mp3"],
+Beatrice:["Beatrice","British · mature","warm, rich tone, calm and steady pace","kkPJzQOWz2Oz9cUaEaQd","el_Beatrice.mp3"],
+Fernanda:["Fernanda","New York · middle-aged","calm, deep storytelling voice","hnFidmF05jrIKH0LAjEc","el_Fernanda.mp3"],
+Melanie:["Melanie","British · middle-aged","author reading her own sleep stories, warm and unhurried","D0obDczYiGCSgZpNN4XU","el_Melanie.mp3"],
+Jo:["Jo Frances","British · middle-aged","rich, mature, warm and intimate, quiet suspense","S3EzSNr2Ve5tTVXIPCxV","el_JoFrances.mp3"],
+Maria:["Maria Moody","American · 80s","grandmotherly storykeeper, patient pauses","wGcFBfKz5yUQqhqr0mVy","el_MariaMoody.mp3"],
+Michelle:["Michelle C","British · older","warm, clear, calm and trustworthy","kjru4e3T9JvEN2MRfe3n","el_MichelleC.mp3"]};
+document.getElementById('sl').innerHTML=r([E.Jane,E.Linda,E.Beatrice,E.Fernanda,E.Melanie,E.Jo]);
+document.getElementById('el').innerHTML=r([E.Maria,E.Michelle]);
 }</script></body></html>
