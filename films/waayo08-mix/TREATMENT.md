@@ -20,3 +20,6 @@ The owner found the photo-only cut too bland and academic. This cut keeps the vo
 
 ## Revision 2 (2.5D)
 Owner feedback: text too small, clouds blending into the map, disliked the handwriting font, animations felt flat. Maps became tilted slabs with an edge and shadow, the Pacific a cut-away block, the globe shaded; clouds white with outlines floating above with shadows; all labels enlarged; handwriting font Kalam Bold.
+
+## Revision 3 (detail)
+Owner feedback: disliked the typewriter map labels; figures and animations lacklustre. Map labels now Barlow Condensed; figures redrawn with shading, patterned Somali dress, props and a walk cycle (elder, man, mother in jilbaab with child, woman with jerrycan); scenes gained stars, fish, a raft, towns, trees, huts and cracked earth.

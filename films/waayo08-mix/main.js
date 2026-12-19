@@ -280,5 +280,5 @@ EV.sort((a, b) => a.t - b.t);
 window.EV = EV;
 window.TEXTS = LB.flatMap((x) => x.l.filter(Boolean));
 
-Promise.all([document.fonts.load('900 64px Mont'), document.fonts.load('italic 600 44px Play'), document.fonts.load('500 28px Play'), document.fonts.load('700 80px Hand'), document.fonts.load('500 22px Mono')])
+Promise.all([document.fonts.load('900 64px Mont'), document.fonts.load('italic 600 44px Play'), document.fonts.load('500 28px Play'), document.fonts.load('700 80px Hand'), document.fonts.load('500 22px Mono'), document.fonts.load('700 40px Cond')])
   .then(loadAll).then(() => { window.READY = true; });

@@ -1,7 +1,7 @@
 // Waayo #08 · El Niño — animated scenes for the "mix" version (loaded after main.js; shares its globals).
 // 2.5D in the Archive palette (maps are tilted slabs with thickness and shadows, clouds float above with their own shadows): dark #111 ground with a faint chart grid, cream land, Somali blue water, warning red heat,
 // gold for dry land and highlights. Real images (NOAA map, 1748 engraving, NASA flood photo) stay as the "proof" moments.
-const CREAM = '#E9E2D0', INK = '#111111', SEA = '#16212c', SEA2 = '#1b2a38', MONO = (s) => `500 ${s}px Mono`;
+const CREAM = '#E9E2D0', INK = '#111111', SEA = '#16212c', SEA2 = '#1b2a38', MONO = (s) => `700 ${s}px Cond`;
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const ease = eio;
 
@@ -13,8 +13,8 @@ function chartGrid() {
   g.restore();
 }
 function monoLabel(text, x, y, size = 24, col = 'rgba(236,226,208,.85)', align = 'center', p = 1, spacing = 2) {
-  if (p <= 0) return; size = Math.round(Math.max(26, size * 1.45));
-  g.save(); g.globalAlpha *= cl(p); g.font = `600 ${size}px Mono`; g.letterSpacing = spacing + 'px'; g.textAlign = align; g.textBaseline = 'middle';
+  if (p <= 0) return; size = Math.round(Math.max(30, size * 1.7));
+  g.save(); g.globalAlpha *= cl(p); g.font = `700 ${size}px Cond`; g.letterSpacing = (spacing ? 2.5 : .5) + 'px'; g.textAlign = align; g.textBaseline = 'middle';
   if (!/^#1|rgba\(17/.test(col)) { g.strokeStyle = 'rgba(17,17,17,.9)'; g.lineWidth = size * .28; g.lineJoin = 'round'; g.strokeText(text, x, y); }
   g.fillStyle = col; g.fillText(text, x, y); g.restore();
 }
@@ -60,31 +60,99 @@ function arrowL(x, y, len, w, a, phase) { // a wind arrow pointing west (left), 
   g.beginPath(); g.moveTo(x, y); g.lineTo(x + w * 3.4, y - w * 2.2); g.lineTo(x + w * 3.4, y + w * 2.2); g.closePath(); g.fill(); g.restore();
 }
 
-// ---------- faceless figures in Somali dress (flat, no faces) ----------
-function person(x, y, h, kind, t, dir = 1) {
-  const u = h / 10, sw = Math.sin(t * 7 + x * .05) * .55; groundShadow(x, y + 2, u * 2.6, u * .6, .45); g.save(); g.translate(x, y); g.scale(dir, 1); g.lineCap = 'round'; g.lineJoin = 'round';
-  const head = () => { g.fillStyle = '#C9A57E'; g.beginPath(); g.arc(0, -u * 8.9, u * .95, 0, Math.PI * 2); g.fill(); };
-  const legs = (top) => { g.strokeStyle = '#C9A57E'; g.lineWidth = u * .55; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * u * .35, top); g.lineTo(s * u * .35 + sw * s * u * 1.2, 0); g.stroke(); } };
-  // bundle carried on the head
-  g.fillStyle = '#8f6b45'; g.beginPath(); g.ellipse(0, -u * 10.5, u * 1.6, u * .75, 0, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = GOLD; g.lineWidth = u * .25; g.beginPath(); g.moveTo(-u * 1.4, -u * 10.5); g.lineTo(u * 1.4, -u * 10.5); g.stroke();
-  if (kind === 'woman' || kind === 'jilbaab') {
-    legs(-u * .8);
-    g.fillStyle = kind === 'woman' ? RED : BLUE; g.beginPath(); g.moveTo(-u * 1.1, -u * 7.6); g.lineTo(u * 1.1, -u * 7.6); g.lineTo(u * 2.1, -u * .5); g.lineTo(-u * 2.1, -u * .5); g.closePath(); g.fill(); // dirac / jilbaab
-    head();
-    if (kind === 'woman') { g.fillStyle = GOLD; g.beginPath(); g.moveTo(-u * 1.3, -u * 9.9); g.quadraticCurveTo(0, -u * 11, u * 1.3, -u * 9.6); g.lineTo(u * 1.6, -u * 5.2); g.lineTo(-u * .2, -u * 6.6); g.lineTo(-u * 1.4, -u * 8.2); g.closePath(); g.fill(); } // garbasaar
-    else { g.fillStyle = '#2d5fa6'; g.beginPath(); g.arc(0, -u * 8.8, u * 1.35, Math.PI * .9, Math.PI * 2.1); g.lineTo(u * 1.8, -u * 6.2); g.lineTo(-u * 1.8, -u * 6.2); g.closePath(); g.fill(); }
+// ---------- faceless figures in Somali dress (no facial features), shaded, outlined, with props ----------
+const SKIN = ['#8a5636', '#744529', '#9a6743', '#6b3f25', '#82502f'];
+const OL = 'rgba(17,17,17,.6)';
+function grad(x0, x1, c1, c2) { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); return gr; }
+function shape(pts, fill, ol = true, close = true) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); if (close) g.closePath(); g.fillStyle = fill; g.fill(); if (ol) { g.strokeStyle = OL; g.lineWidth = 2; g.stroke(); } }
+function jerrycan(x, y, u) { // the yellow water can every displaced family carries
+  g.save(); g.translate(x, y); g.fillStyle = grad(-u, u, '#ffe06a', '#d9a90f'); g.strokeStyle = OL; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(-u * .85, 0, u * 1.7, u * 2.1, u * .25); g.fill(); g.stroke();
+  g.fillStyle = '#c9980c'; g.fillRect(-u * .55, u * .5, u * 1.1, u * .12); g.fillRect(-u * .55, u * 1.2, u * 1.1, u * .12);
+  g.fillStyle = '#2b2b2b'; g.fillRect(u * .35, -u * .25, u * .3, u * .3); g.restore();
+}
+function bundle(x, y, u, c1, c2) { // a cloth bundle, knotted on top, striped
+  g.save(); g.translate(x, y); g.beginPath(); g.ellipse(0, 0, u * 1.7, u * .85, 0, 0, Math.PI * 2); g.fillStyle = grad(-u * 1.7, u * 1.7, c1, c2); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke();
+  g.save(); g.clip(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = u * .16; for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(k * u * .55 - u * .3, -u); g.lineTo(k * u * .55 + u * .3, u); g.stroke(); } g.restore();
+  g.fillStyle = c2; g.beginPath(); g.moveTo(-u * .3, -u * .7); g.lineTo(0, -u * 1.25); g.lineTo(u * .35, -u * .7); g.closePath(); g.fill(); g.stroke(); g.restore();
+}
+function person(x, y, h, kind, t, dir = 1, seed = 0) {
+  const u = h / 10, ph = t * 6.5 + seed * 1.9, sw = Math.sin(ph) * .55, bob = Math.abs(Math.cos(ph)) * u * .22, skin = SKIN[seed % SKIN.length];
+  groundShadow(x, y + 2, u * 2.8, u * .65, .5);
+  g.save(); g.translate(x, y - bob); g.scale(dir, 1); g.lineCap = g.lineJoin = 'round';
+  const head = (hy = -8.9) => { g.fillStyle = grad(-u, u, skin, '#4a2a17'); g.beginPath(); g.arc(0, u * hy, u * .95, 0, Math.PI * 2); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke(); };
+  const leg = (s, top, col) => { const fx = s * u * .4 + sw * s * u * 1.25; g.strokeStyle = col; g.lineWidth = u * .6; g.beginPath(); g.moveTo(s * u * .4, top); g.lineTo(fx, -u * .2); g.stroke();
+    g.fillStyle = '#3b2a1e'; g.beginPath(); g.ellipse(fx + u * .25, -u * .08, u * .5, u * .17, 0, 0, Math.PI * 2); g.fill(); };
+  const arm = (sx, sy, ang, len, col, w = .5) => { const ex = sx + Math.sin(ang) * len, ey = sy + Math.cos(ang) * len; g.strokeStyle = col; g.lineWidth = u * w; g.beginPath(); g.moveTo(sx, sy); g.lineTo(ex, ey); g.stroke(); g.fillStyle = skin; g.beginPath(); g.arc(ex, ey, u * .3, 0, Math.PI * 2); g.fill(); return [ex, ey]; };
+  const hem = Math.sin(ph) * u * .35;
+  if (kind === 'woman' || kind === 'jilbaab' || kind === 'child') {
+    const k = kind === 'child' ? .62 : 1;
+    leg(-1, -u * .9, skin); leg(1, -u * .9, skin);
+    const dress = kind === 'woman' ? ['#e2575c', '#9c2b31'] : kind === 'child' ? ['#5fae6b', '#2f7a3e'] : ['#4f97e6', '#24569c'];
+    const top = kind === 'jilbaab' ? -u * 9.6 : -u * 7.7;
+    // back arm
+    arm(-u * 1.0, -u * 7.2, -sw * .9 - .15, u * 3.3, dress[1], .55);
+    // body: a flared dirac / jilbaab with a swaying hem, folds and a printed pattern
+    shape([[-u * 1.05, top], [u * 1.05, top], [u * 2.2 + hem, -u * .7], [u * .8 + hem, -u * .45], [-u * .8 + hem, -u * .45], [-u * 2.2 + hem, -u * .7]], grad(-u * 2.2, u * 2.2, dress[0], dress[1]));
+    g.save(); g.clip();
+    if (kind === 'woman') { g.fillStyle = 'rgba(255,210,63,.75)'; for (let a = 0; a < 9; a++) for (let b = 0; b < 4; b++) { g.beginPath(); g.arc(-u * 1.8 + b * u * 1.2 + (a % 2) * u * .6, -u * 7 + a * u * .75, u * .14, 0, Math.PI * 2); g.fill(); } }
+    if (kind === 'child') { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(-u * 3, -u * 3.2, u * 6, u * .35); }
+    g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 2; for (const fx of [-.9, 0, .9]) { g.beginPath(); g.moveTo(fx * u * .6, -u * 6); g.quadraticCurveTo(fx * u * 1.2 + hem * .5, -u * 3, fx * u * 1.7 + hem, -u * .6); g.stroke(); }
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-u * 3, -u * 1.25, u * 6, u * .6); // the gorgorad showing at the hem
+    g.restore();
+    head(kind === 'child' ? -8.75 : -8.9);
+    if (kind === 'woman') { // garbasaar over head and shoulders, with a fringe
+      shape([[-u * 1.35, -u * 9.9], [0, -u * 11.05], [u * 1.35, -u * 9.7], [u * 1.7, -u * 5.4], [-u * .1, -u * 6.7], [-u * 1.45, -u * 8.2]], grad(-u * 1.5, u * 1.7, '#ffe27a', '#d7a514'));
+      g.strokeStyle = '#d7a514'; g.lineWidth = 2; for (let f = 0; f < 6; f++) { const fx = lerp(-u * .1, u * 1.7, f / 5), fy = lerp(-u * 6.7, -u * 5.4, f / 5); g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + hem * .3, fy + u * .45); g.stroke(); }
+    } else if (kind === 'jilbaab') { g.fillStyle = grad(-u * 1.4, u * 1.4, '#3c7fd0', '#1f4c8c'); g.beginPath(); g.arc(0, -u * 8.85, u * 1.3, Math.PI * .85, Math.PI * 2.15); g.lineTo(u * 1.9, -u * 6.4); g.lineTo(-u * 1.9, -u * 6.4); g.closePath(); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke(); }
+    else { g.fillStyle = '#1d140d'; for (const hx of [-.55, .55]) { g.beginPath(); g.arc(hx * u, -u * 9.65, u * .42, 0, Math.PI * 2); g.fill(); } }
+    // front arm: the woman carries a jerrycan, the jilbaab holds out a hand to the child, the child reaches up
+    if (kind === 'woman') { const [hx, hy] = arm(u * 1.0, -u * 7.2, sw * .5 + .05, u * 3.2, dress[0], .55); jerrycan(hx, hy, u * .95); }
+    else if (kind === 'jilbaab') arm(u * 1.0, -u * 7.2, .55 + sw * .1, u * 3.4, '#2f68b4', .6);
+    else arm(u * .9, -u * 7.0, 2.4, u * 2.6, skin, .5);
+    if (kind !== 'child') bundle(0, -u * 10.6 - (kind === 'jilbaab' ? u * .5 : 0), u, kind === 'woman' ? '#3b6fb8' : '#b0473c', kind === 'woman' ? '#22457d' : '#7b2a22');
   } else {
-    legs(-u * 1.2);
-    g.fillStyle = CREAM; g.fillRect(-u * 1.1, -u * 7.6, u * 2.2, u * 3.2); // shirt
-    g.fillStyle = BLUE; g.fillRect(-u * 1.25, -u * 4.5, u * 2.5, u * 3.4); // macawis
-    g.strokeStyle = 'rgba(17,17,17,.45)'; g.lineWidth = u * .18; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-u * 1.25, -u * 4.5 + i * u * .85); g.lineTo(u * 1.25, -u * 4.5 + i * u * .85); g.stroke(); g.beginPath(); g.moveTo(-u * 1.25 + i * u * .62, -u * 4.5); g.lineTo(-u * 1.25 + i * u * .62, -u * 1.1); g.stroke(); } // checks
-    head();
-    g.fillStyle = CREAM; g.beginPath(); g.ellipse(0, -u * 9.55, u * .98, u * .5, 0, Math.PI, 0); g.fill(); // koofiyad
-    g.strokeStyle = RED; g.lineWidth = u * .45; g.beginPath(); g.moveTo(-u * 1.1, -u * 7.5); g.lineTo(u * .3, -u * 5.8); g.lineTo(u * .5, -u * 4.2); g.stroke(); // shaal
-    if (kind === 'elder') { g.strokeStyle = '#8f6b45'; g.lineWidth = u * .35; g.beginPath(); g.moveTo(u * 1.9, -u * 6.2); g.lineTo(u * 2.5, 0); g.stroke(); } // ul
+    const elder = kind === 'elder';
+    leg(-1, -u * 1.2, skin); leg(1, -u * 1.2, skin);
+    g.rotate(elder ? .06 : 0);
+    arm(-u * 1.05, -u * 7.3, -sw * .8 - .1, u * 3.2, elder ? '#e9e4d6' : '#f2ede0', .55);
+    if (elder) shape([[-u * 1.15, -u * 7.7], [u * 1.15, -u * 7.7], [u * 1.5 + hem * .4, -u * 1.1], [-u * 1.5 + hem * .4, -u * 1.1]], grad(-u * 1.5, u * 1.5, '#fbf8ef', '#cfc8b5')); // khamiis
+    else {
+      shape([[-u * 1.15, -u * 7.7], [u * 1.15, -u * 7.7], [u * 1.25, -u * 4.3], [-u * 1.25, -u * 4.3]], grad(-u * 1.25, u * 1.25, '#fbf8ef', '#cfc8b5')); // shirt
+      shape([[-u * .45, -u * 7.7], [0, -u * 7.0], [u * .45, -u * 7.7]], '#e2dccb'); // collar
+      // macawis: blue plaid with a hem band
+      shape([[-u * 1.3, -u * 4.5], [u * 1.3, -u * 4.5], [u * 1.45 + hem * .3, -u * 1.0], [-u * 1.45 + hem * .3, -u * 1.0]], grad(-u * 1.4, u * 1.4, '#4f97e6', '#24569c'));
+      g.save(); g.clip(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = u * .12; for (let q = 0; q < 6; q++) { g.beginPath(); g.moveTo(-u * 1.5, -u * 4.3 + q * u * .6); g.lineTo(u * 1.6, -u * 4.3 + q * u * .6); g.stroke(); g.beginPath(); g.moveTo(-u * 1.3 + q * u * .55, -u * 4.6); g.lineTo(-u * 1.3 + q * u * .55, -u * .9); g.stroke(); }
+      g.strokeStyle = 'rgba(17,17,17,.4)'; g.lineWidth = u * .09; for (let q = 0; q < 6; q++) { g.beginPath(); g.moveTo(-u * 1.5, -u * 4.0 + q * u * .6); g.lineTo(u * 1.6, -u * 4.0 + q * u * .6); g.stroke(); }
+      g.fillStyle = '#ffd23f'; g.fillRect(-u * 2, -u * 1.55, u * 4, u * .35); g.restore();
+    }
+    head(-8.95);
+    // koofiyad with embroidery
+    g.fillStyle = '#f7f3e8'; g.beginPath(); g.ellipse(0, -u * 9.5, u * 1.0, u * .55, 0, Math.PI, 0); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke();
+    g.fillStyle = elder ? '#3b8a5a' : '#d64045'; for (let q = -2; q <= 2; q++) { g.beginPath(); g.arc(q * u * .33, -u * 9.62, u * .09, 0, Math.PI * 2); g.fill(); }
+    // shaal: striped, draped over the shoulder
+    g.strokeStyle = '#c8333a'; g.lineWidth = u * .55; g.beginPath(); g.moveTo(-u * 1.1, -u * 7.6); g.quadraticCurveTo(u * .1, -u * 6.4, u * .6, -u * 3.9); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = u * .12; g.setLineDash([u * .3, u * .3]); g.beginPath(); g.moveTo(-u * 1.1, -u * 7.6); g.quadraticCurveTo(u * .1, -u * 6.4, u * .6, -u * 3.9); g.stroke(); g.setLineDash([]);
+    if (elder) { const [hx, hy] = arm(u * 1.0, -u * 7.2, .35, u * 3.0, '#e9e4d6', .55); g.strokeStyle = '#7a5532'; g.lineWidth = u * .32; g.beginPath(); g.moveTo(hx, hy - u * 1.4); g.lineTo(hx + u * .6, 0); g.stroke(); } // ul
+    else { arm(u * 1.0, -u * 7.2, Math.PI * .92, u * 2.6, '#f2ede0', .55); // arm up holding a sack on the shoulder
+      g.save(); g.translate(u * 1.3, -u * 9.2); g.rotate(.25); g.fillStyle = grad(-u * 1.4, u * 1.4, '#d8c49a', '#a48a58'); g.beginPath(); g.ellipse(0, 0, u * 1.5, u * .95, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke();
+      g.strokeStyle = 'rgba(80,60,30,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-u * .9, -u * .3); g.lineTo(u * .9, -u * .1); g.stroke(); g.restore(); }
   }
-  g.strokeStyle = '#C9A57E'; g.lineWidth = u * .5; g.beginPath(); g.moveTo(-u * 1, -u * 7.2); g.lineTo(-u * 1.3, -u * 10); g.stroke(); g.beginPath(); g.moveTo(u * 1, -u * 7.2); g.lineTo(u * 1.3, -u * 10); g.stroke(); // arms up to the bundle
+  g.restore();
+}
+// props standing on the map (scaled by depth): an acacia that dries out, a woven aqal hut, water ripples
+function acacia(x, y, s, dry) {
+  groundShadow(x + s * .5, y, s * 1.1, s * .22, .35);
+  g.save(); g.translate(x, y); g.strokeStyle = '#5a3c22'; g.lineWidth = s * .12; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -s * .55); g.lineTo(-s * .35, -s * .9); g.moveTo(0, -s * .55); g.lineTo(s * .4, -s * .95); g.stroke();
+  const leaf = dry > .5 ? ['#b8893a', '#7d5a22'] : ['#7fa14a', '#476b26']; g.fillStyle = grad(-s, s, leaf[0], leaf[1]); g.globalAlpha = 1 - dry * .55;
+  g.beginPath(); g.ellipse(0, -s * 1.0, s * .95, s * .26, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.5; g.stroke(); g.restore();
+}
+function aqal(x, y, s, flood, t) {
+  g.save(); g.translate(x, y); g.fillStyle = grad(-s, s, '#d9b98a', '#8f6b45'); g.beginPath(); g.ellipse(0, 0, s, s * .9, 0, Math.PI, 0); g.closePath(); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke();
+  g.save(); g.clip(); g.strokeStyle = 'rgba(90,60,30,.55)'; g.lineWidth = 1.5; for (let k = 1; k < 4; k++) { g.beginPath(); g.ellipse(0, 0, s, s * .9 * k / 4, 0, Math.PI, 0); g.stroke(); } for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * s * .35, 0); g.quadraticCurveTo(k * s * .2, -s * .6, 0, -s * .9); g.stroke(); } g.restore();
+  g.fillStyle = '#3b2a1e'; g.beginPath(); g.ellipse(s * .3, 0, s * .2, s * .38, 0, Math.PI, 0); g.fill();
+  if (flood > 0) { g.globalAlpha = flood; g.fillStyle = 'rgba(65,137,221,.85)'; g.beginPath(); g.ellipse(0, -s * .05, s * 1.35, s * .32, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; const r = (t * .8) % 1; g.beginPath(); g.ellipse(0, -s * .05, s * (1.1 + r * .6), s * (.26 + r * .14), 0, 0, Math.PI * 2); g.globalAlpha = flood * (1 - r); g.stroke(); }
   g.restore();
 }
 
@@ -109,6 +177,7 @@ function globeState(tau) {
 }
 function drawGlobe(st, t) {
   chartGrid();
+  g.save(); for (let i = 0; i < 90; i++) { const x = hash(i * 3.1) * W, y = 380 + hash(i * 7.7) * 1250; g.globalAlpha = .25 + .5 * Math.abs(Math.sin(t * 1.3 + i)); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, .8 + hash(i) * 1.8, 0, Math.PI * 2); g.fill(); } g.restore();
   const R = 420, cx = W / 2, cy = 990, lat0 = 4;
   const P = (lon, lat, lift = 1) => { const [x, y, z] = ortho(lon, lat, st.lon0, lat0); return [cx + x * R * lift, cy - y * R * lift, z]; };
   groundShadow(cx + 30, cy + R + 80, R * .8, 34, .55);
@@ -146,7 +215,7 @@ function drawGlobe(st, t) {
   g.strokeStyle = 'rgba(65,137,221,.14)'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R + 15, 0, Math.PI * 2); g.stroke();
   // the arc: Pacific → Somalia, lifted off the surface, drawn on
   if (st.arc > 0) {
-    g.save(); g.strokeStyle = RED; g.lineWidth = 7; g.lineCap = 'round'; g.setLineDash([18, 12]); g.beginPath(); let on = false; const N = 80, end = Math.floor(N * cl(st.arc));
+    g.save(); g.strokeStyle = RED; g.lineWidth = 7; g.lineCap = 'round'; g.setLineDash([18, 12]); g.lineDashOffset = -t * 70; g.beginPath(); let on = false; const N = 80, end = Math.floor(N * cl(st.arc));
     for (let i = 0; i <= end; i++) { const u = i / N, [lo, la] = slerpLL(PAC, SOMC, u), lift = 1 + .16 * Math.sin(Math.PI * u), [x, y, z] = P(lo, la, lift); if (z > -.25) { on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; } else on = false; }
     g.stroke(); g.setLineDash([]); g.restore();
   }
@@ -185,6 +254,13 @@ function drawPacific(t, st) {
   g.globalAlpha = .35; g.strokeStyle = CREAM; g.lineWidth = 2; for (let i = 0; i < 3; i++) { const yy = top + 22 + i * 28; g.beginPath(); for (let x = cxw - half; x < cxw + half; x += 8) { const yv = yy + Math.sin(x * .05 + t * 3 + i) * 4; x === cxw - half ? g.moveTo(x, yv) : g.lineTo(x, yv); } g.stroke(); }
   g.restore();
   g.strokeStyle = 'rgba(236,226,208,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(L, top); g.lineTo(Rr, top); g.stroke(); // the front edge catches the light
+  // anchovy shoal in the cool water of the east: it thins out when the warm water arrives
+  if (st.cool > .05) { g.save(); g.beginPath(); g.rect(L, top, Rr - L, bot - top); g.clip(); g.fillStyle = '#cfe0f2';
+    for (let i = 0; i < 26; i++) { if (hash(i + 40) > st.cool) continue; const fx = 760 + hash(i + 1) * 200 + Math.sin(t * 1.5 + i) * 18, fy = top + 70 + hash(i + 2) * 150 + Math.cos(t * 1.2 + i) * 8;
+      g.save(); g.translate(fx, fy); g.globalAlpha = .85; g.beginPath(); g.ellipse(0, 0, 13, 4.5, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(11, 0); g.lineTo(19, -5); g.lineTo(19, 5); g.closePath(); g.fill(); g.restore(); }
+    g.restore(); if (st.cool > .4) monoLabel('KALLUUN', 860, top + 260, 16, '#cfe0f2', 'center', (st.cool - .4) * 2); }
+  // the warm water drifting east: chevrons inside the lens
+  if (st.p > .02 && st.p < .98) { g.save(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 5; g.lineCap = 'round'; for (let k = 0; k < 3; k++) { const cx = cxw - 90 + k * 70 + ((t * 80) % 70); g.beginPath(); g.moveTo(cx, top + 30); g.lineTo(cx + 16, top + 45); g.lineTo(cx, top + 60); g.stroke(); } g.restore(); }
   // thermocline
   g.save(); g.strokeStyle = 'rgba(236,226,208,.6)'; g.lineWidth = 3; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(L, st.thW + OY); g.bezierCurveTo(L + 320, st.thW + OY, Rr - 320, st.thE + OY, Rr, st.thE + OY); g.stroke(); g.restore();
   monoLabel('XARIIQDA KULAYLKA', Rr - 140, Math.min(bot - 28, st.thE + OY + 34), 18, 'rgba(236,226,208,.75)', 'right');
@@ -194,7 +270,12 @@ function drawPacific(t, st) {
   const blockLand = (pts, dx) => { g.fillStyle = '#bdb39a'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x + dx, y - D * .55) : g.moveTo(x + dx, y - D * .55))); g.closePath(); g.fill();
     g.fillStyle = CREAM; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.strokeStyle = 'rgba(17,17,17,.45)'; g.lineWidth = 2; g.stroke(); };
   blockLand(west, ins * .55); blockLand(east, -ins * .55);
-  monoLabel('AASIYA', 68, top + 46, 18, INK); monoLabel('AMEERIKA', 1060, top - 400, 20, CREAM, 'right');
+  monoLabel('AASIYA', 68, top + 46, 18, INK);
+  // a reed raft off South America, bobbing on the surface
+  { const rx = SX(880, .35), ry = top - D * .35 + Math.sin(t * 2.2) * 3; g.save(); g.translate(rx, ry); g.rotate(Math.sin(t * 1.7) * .04);
+    g.fillStyle = '#c9a25e'; g.strokeStyle = OL; g.lineWidth = 2; g.beginPath(); g.moveTo(-46, 0); g.quadraticCurveTo(0, 14, 46, 0); g.lineTo(40, -8); g.lineTo(-40, -8); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#5a3c22'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -8); g.lineTo(0, -66); g.stroke();
+    g.fillStyle = '#f2ede0'; g.beginPath(); g.moveTo(3, -62); g.quadraticCurveTo(32, -40, 30, -14); g.lineTo(3, -14); g.closePath(); g.fill(); g.strokeStyle = OL; g.lineWidth = 2; g.stroke(); g.restore(); } monoLabel('AMEERIKA', 1060, top - 400, 20, CREAM, 'right');
   // the trade winds (blowing west)
   for (let i = 0; i < 3; i++) { const y = 575 + i * 62, len = 300 * Math.min(st.w, 1.25), x = lerp(230, 620, i / 2) - len / 2 + 120; arrowL(x, y, len, 8 + 3 * Math.min(1, st.w), lerp(.35, 1, cl(st.w)), t * 160 * st.w); }
   monoLabel('DABAYLAHA', W / 2, 525, 22, CREAM, 'center', st.windLabel);
@@ -258,20 +339,32 @@ function drawTimeline(t) {
 // ---------- regional maps (equirectangular) ----------
 function makeMap(lonA, lonB, latT, latB, x0, x1, y0) { const k = (x1 - x0) / (lonB - lonA); return { X: (lo) => x0 + (lo - lonA) * k, Y: (la) => y0 + (latT - la) * k, k, x0, x1, y0, y1: y0 + (latT - latB) * k }; }
 function polyPath(M, poly) { g.beginPath(); poly.forEach(([lo, la], i) => (i ? g.lineTo(M.X(lo), M.Y(la)) : g.moveTo(M.X(lo), M.Y(la)))); g.closePath(); }
+let LANDTEX = null;
+function landTex() { // a soft mottled relief texture for the land, made once
+  if (LANDTEX) return LANDTEX; const cv = document.createElement('canvas'); cv.width = cv.height = 512; const x = cv.getContext('2d');
+  for (let i = 0; i < 900; i++) { const px = hash(i * 1.3) * 512, py = hash(i * 2.7) * 512, r = 4 + hash(i * 5.1) * 26; x.fillStyle = hash(i * 9.3) > .5 ? 'rgba(120,90,50,.065)' : 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill(); }
+  for (let i = 0; i < 160; i++) { const px = hash(i * 3.9) * 512, py = hash(i * 6.1) * 512; x.strokeStyle = 'rgba(110,80,45,.16)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + 10, py - 8, px + 22, py - 2); x.stroke(); }
+  return (LANDTEX = cv);
+}
 function baseMap(M, opt = {}) {
+  const t = window._t || 0;
   g.save(); g.beginPath(); g.rect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); g.clip();
   g.fillStyle = SEA; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0);
   if (opt.warm > 0) { const [wx, wy] = [M.X(opt.warmAt[0]), M.Y(opt.warmAt[1])], rg = g.createRadialGradient(wx, wy, 0, wx, wy, 520 * opt.warm); rg.addColorStop(0, 'rgba(214,64,69,.85)'); rg.addColorStop(1, 'rgba(214,64,69,0)'); g.fillStyle = rg; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); }
   g.strokeStyle = 'rgba(236,226,208,.08)'; g.lineWidth = 1; for (let lo = -180; lo <= 180; lo += 5) { const x = M.X(lo); if (x > M.x0 && x < M.x1) { g.beginPath(); g.moveTo(x, M.y0); g.lineTo(x, M.y1); g.stroke(); } }
   for (let la = -40; la <= 40; la += 5) { const y = M.Y(la); if (y > M.y0 && y < M.y1) { g.beginPath(); g.moveTo(M.x0, y); g.lineTo(M.x1, y); g.strokeStyle = la === 0 ? 'rgba(236,226,208,.25)' : 'rgba(236,226,208,.08)'; g.stroke(); } }
+  // gentle sea swell
+  g.strokeStyle = 'rgba(236,226,208,.10)'; g.lineWidth = 2; for (let i = 0; i < 40; i++) { const x = M.x0 + hash(i + 70) * (M.x1 - M.x0) + (t * 12) % 30, y = M.y0 + hash(i + 90) * (M.y1 - M.y0); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 14, y - 6, x + 28, y); g.stroke(); }
   g.fillStyle = CREAM; for (const poly of window.HORN) { polyPath(M, poly); g.fill(); }
+  g.save(); g.beginPath(); for (const poly of window.HORN) poly.forEach(([lo, la], i) => (i ? g.lineTo(M.X(lo), M.Y(la)) : g.moveTo(M.X(lo), M.Y(la)))); g.clip();
+  g.drawImage(landTex(), M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); g.restore();
   if (opt.highlands) { const [hx, hy] = [M.X(39), M.Y(8.5)], hg = g.createRadialGradient(hx, hy, 0, hx, hy, 9 * M.k); hg.addColorStop(0, 'rgba(143,107,69,.55)'); hg.addColorStop(1, 'rgba(143,107,69,0)'); g.fillStyle = hg; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); }
   // Somalia with its own tints
   for (const poly of window.SOM) { polyPath(M, poly); g.fillStyle = '#F4EBCF'; g.fill(); }
   if (opt.tint) { g.save(); for (const poly of window.SOM) polyPath(M, poly); g.clip(); opt.tint(); g.restore(); }
   g.strokeStyle = INK; g.lineWidth = 2.5; for (const poly of window.SOM) { polyPath(M, poly); g.stroke(); }
   // rivers
-  if (opt.rivers) for (const R of [JUB, SHA]) { g.strokeStyle = BLUE; g.lineWidth = opt.rivers; g.lineCap = g.lineJoin = 'round'; g.beginPath(); R.forEach(([lo, la], i) => (i ? g.lineTo(M.X(lo), M.Y(la)) : g.moveTo(M.X(lo), M.Y(la)))); g.stroke(); }
+  if (opt.rivers) for (const R of [JUB, SHA]) { g.strokeStyle = BLUE; g.lineWidth = opt.rivers; g.lineCap = g.lineJoin = 'round'; g.beginPath(); R.forEach(([lo, la], i) => (i ? g.lineTo(M.X(lo), M.Y(la)) : g.moveTo(M.X(lo), M.Y(la)))); g.stroke(); g.strokeStyle = 'rgba(220,235,255,.8)'; g.lineWidth = Math.max(1.5, opt.rivers * .35); g.setLineDash([10, 22]); g.lineDashOffset = -t * 60; g.stroke(); g.setLineDash([]); }
   g.restore();
   g.strokeStyle = 'rgba(236,226,208,.35)'; g.lineWidth = 2; g.strokeRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0);
 }
@@ -342,6 +435,7 @@ function drawIndian(t, q) {
   const clear = 1 - inv(t, wt('s04', 'uumi') + .2, wt('s04', 'uumi') + .6); // names step aside when the clouds arrive
   { const [x, y] = L(39.8, 6.8); monoLabel('BUURAHA ITOOBIYA', x, y, 18, INK, 'center', Math.min(clear, inv(t, T.s04 + .2, T.s04 + .6)), 1); }
   { const [x, y] = L(45.4, 4.6); pinPill('SOOMAALIYA', x, y, 80, INK, CREAM, Math.min(clear, inv(t, wt('s04', 'soomaaliya'), wt('s04', 'soomaaliya') + .35)), 24); }
+  towns(Pl, ['Muqdisho'], Math.min(clear, inv(t, wt('s04', 'soomaaliya') + .2, wt('s04', 'soomaaliya') + .5)));
   // the season strip: Deyr = Okt–Dis
   const dp = inv(t, wt('s04', 'xilliga') - .1, wt('s04', 'xilliga') + .4), MON = ['Jan', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Lul', 'Ogo', 'Seb', 'Okt', 'Nof', 'Dis'];
   if (dp > 0) { const cw = 84, x0 = W / 2 - cw * 6, y0 = 1300; g.save(); g.globalAlpha = cl(dp * 2);
@@ -356,11 +450,21 @@ const COASTLINE = [[51.27, 11.8], [51.1, 10.4], [50.8, 9.3], [50.0, 8.1], [49.2,
 const MAP_SPL = makeMap(38.5, 52, 12.6, -2.2, 60, 1020, 450);
 const splitDry = (t, mode) => (mode === 'dry' ? ease(inv(t, wt('s06', 'deyr') - .1, wt('s06', 'deyr') + .5)) : ease(inv(t, wt('s05', 'waqooyiga') - .1, wt('s05', 'waqooyiga') + .5)));
 const splitWet = (t, mode) => (mode === 'dry' ? 0 : ease(inv(t, wt('s05', 'koonfurta') - .1, wt('s05', 'koonfurta') + .5)));
+function cracks(M, lo0, lo1, la0, la1, p) { // dried, cracked earth, spreading as the drought takes hold
+  if (p <= 0) return; g.save(); g.strokeStyle = `rgba(122,78,18,${.55 * p})`; g.lineWidth = 2; g.lineCap = 'round';
+  for (let i = 0; i < 70; i++) { let x = M.X(lerp(lo0, lo1, hash(i * 1.7))), y = M.Y(lerp(la0, la1, hash(i * 2.3))); g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 4; k++) { const a = hash(i * 9 + k) * Math.PI * 2, d = 10 + hash(i * 4 + k) * 22 * p; x += Math.cos(a) * d; y += Math.sin(a) * d; g.lineTo(x, y); } g.stroke(); }
+  g.restore();
+}
+const TOWNS = { Muqdisho: [45.34, 2.04], Beledweyne: [45.2, 4.74], Kismaayo: [42.54, -0.36], Baydhabo: [43.65, 3.12], Hargeysa: [44.06, 9.56], Boosaaso: [49.18, 11.28], Gaalkacyo: [47.43, 6.77] };
+function towns(Pl, names, p) { if (p <= 0) return; for (const n of names) { const [lo, la] = TOWNS[n], [x, y, sc] = Pl.proj(Pl.M.X(lo), Pl.M.Y(la)), left = n === 'Kismaayo' || n === 'Baydhabo';
+  g.save(); g.globalAlpha = cl(p); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 7 * sc + 2, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
+  monoLabel(n.toUpperCase(), x + (left ? -14 : 14), y - 2, 15, '#fff', left ? 'right' : 'left', p, 1); } }
 function splitGround(t, M, mode) {
   const dry = splitDry(t, mode), wet = splitWet(t, mode);
   baseMap(M, { rivers: 4 + 8 * wet, tint: () => {
-    if (mode === 'dry') { g.fillStyle = `rgba(255,210,63,${.85 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); return; }
-    g.fillStyle = `rgba(255,210,63,${.85 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.Y(6) - M.y0);
+    if (mode === 'dry') { g.fillStyle = `rgba(255,210,63,${.85 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); cracks(M, 41, 51.5, -1.5, 12, dry); return; }
+    g.fillStyle = `rgba(255,210,63,${.85 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.Y(6) - M.y0); cracks(M, 43, 51.5, 6.4, 12, dry);
     g.fillStyle = `rgba(65,137,221,${.88 * wet})`; g.fillRect(M.x0, M.Y(4.6), M.x1 - M.x0, M.y1 - M.Y(4.6));
     if (wet > 0) { g.strokeStyle = `rgba(236,226,208,${.4 * wet})`; g.lineWidth = 4; for (let i = 0; i < 12; i++) { const y = M.Y(4.4) + i * 34; g.beginPath(); for (let x = M.x0; x < M.x1; x += 10) g.lineTo(x, y + Math.sin(x * .04 + t * 3 + i) * 5); g.stroke(); } }
   } });
@@ -369,6 +473,11 @@ function drawSplit(t, mode, q) {
   chartGrid();
   const M = MAP_SPL, Pl = makePlane(M, t, q.a, q.b, { a0: .72, a1: .8 }), dry = splitDry(t, mode), wet = splitWet(t, mode); drawSlab(q, Pl);
   const L = (lo, la, lift = 0) => Pl.proj(M.X(lo), M.Y(la), lift);
+  // props on the ground, back to front: acacias in the north, aqal huts in the flooded south
+  const props = [['tree', 44.6, 9.0], ['tree', 46.4, 8.6], ['tree', 49.6, 9.4], ['tree', 45.6, 7.2], ['hut', 43.6, 1.6], ['hut', 44.5, 3.5], ['hut', 42.2, 0.4], ['hut', 45.0, 2.6]]
+    .map(([k, lo, la]) => [k, ...L(lo, la)]).sort((a, b) => a[2] - b[2]);
+  for (const [k, x, y, sc] of props) k === 'tree' ? acacia(x, y, 60 * sc, mode === 'dry' ? dry : dry) : aqal(x, y, 30 * sc, mode === 'dry' ? 0 : wet, t);
+  towns(Pl, mode === 'dry' ? ['Muqdisho', 'Hargeysa', 'Gaalkacyo'] : ['Muqdisho', 'Kismaayo', 'Hargeysa', 'Baydhabo'], inv(t, q.a + .2, q.a + .6));
   if (mode === 'dry') { const [sx, sy] = L(48, 7, 230); sun(sx, sy, 50, dry, t); const [px, py] = L(45.5, 3); pinPill('DEYR 2025: ENGEGAN', px, py, 90, GOLD, INK, dry, 28); }
   else {
     { const [sx, sy] = L(49.5, 10.5, 200); sun(sx, sy, 44, dry, t); }
@@ -378,8 +487,8 @@ function drawSplit(t, mode, q) {
   }
   // the displaced, walking with their bundles, on the floor in front of the slab
   const wp = mode === 'dry' ? 0 : inv(t, wt('s05', 'sannadkan') - .1, wt('s05', 'sannadkan') + .4);
-  if (wp > 0) { const kinds = ['woman', 'man', 'jilbaab', 'elder', 'woman'], base = Pl.ybot + Pl.thick + 235;
-    g.save(); g.globalAlpha = cl(wp * 2); kinds.forEach((k, i) => person(lerp(-80, 120, wp) + i * 165 + (t - T.s05) * 55, base, 200 - (i % 2) * 16, k, t + i * .3)); g.restore(); }
+  if (wp > 0) { const grp = [['elder', 196, 0], ['man', 210, 150], ['jilbaab', 206, 320], ['child', 128, 420], ['woman', 200, 560]], base = Pl.ybot + Pl.thick + 235;
+    g.save(); g.globalAlpha = cl(wp * 2); grp.forEach(([k, h, dx], i) => person(lerp(-120, 90, wp) + dx + (t - T.s05) * 55, base + (k === 'child' ? 4 : 0), h, k, t, 1, i + 1)); g.restore(); }
 }
 
 // ---------- segments ----------
@@ -411,6 +520,7 @@ function drawSeg(s, t, dx) {
   g.restore();
 }
 window.render = function (t) {
+  window._t = t;
   let i = SEG.findIndex((s) => t >= s.a && t < s.b); if (i < 0) i = SEG.length - 1;
   const s = SEG[i], prev = SEG[i - 1], lt = t - s.a;
   for (const q of (s.inn === 'slide' && prev && lt < SLIDE) ? [prev, s] : [s]) if (q.ground) prepGround(q, t);

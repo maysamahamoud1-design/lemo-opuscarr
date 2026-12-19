@@ -12,3 +12,4 @@
 
 - Waayo #08: the owner prefers mostly animated scenes with 1–3 real photos as proof (STYLE.md §1).
 - Waayo #08 (2): 2.5D depth (tilted map slabs, floating clouds with shadows, shaded globe), bigger text, handwriting font Kalam Bold.
+- Waayo #08 (3): map labels in Barlow Condensed (no monospace); detailed figures with props and walk cycle; living scene detail (stars, fish, raft, towns, trees, huts, cracks).
