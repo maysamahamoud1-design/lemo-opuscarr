@@ -21,6 +21,9 @@ audio{width:100%;height:44px}
 </style></head><body><main>
 <h1>Narrator voices</h1>
 <p class="line">“In a little town called Kuala Selangor, there is a slow, wide river.”</p>
+<h2 class="grp">Longer read · three sentences</h2>
+<p class="line">“Every evening, when the sun goes down, the boatmen push their little wooden boats out onto the water. Along the banks, the mangrove trees stand quiet and still, waiting for the dark. And then, one by one, thousands of tiny lights begin to blink and glow, like stars that have come down to rest.”</p>
+<div id="lg"></div>
 <h2 class="grp">Your shortlist · ElevenLabs</h2>
 <div id="sl"></div>
 <h2 class="grp">Other ElevenLabs tests</h2>
@@ -46,6 +49,7 @@ Melanie:["Melanie","British · middle-aged","author reading her own sleep storie
 Jo:["Jo Frances","British · middle-aged","rich, mature, warm and intimate, quiet suspense","S3EzSNr2Ve5tTVXIPCxV","el_JoFrances.mp3"],
 Maria:["Maria Moody","American · 80s","grandmotherly storykeeper, patient pauses","wGcFBfKz5yUQqhqr0mVy","el_MariaMoody.mp3"],
 Michelle:["Michelle C","British · older","warm, clear, calm and trustworthy","kjru4e3T9JvEN2MRfe3n","el_MichelleC.mp3"]};
+document.getElementById('lg').innerHTML=r([[...E.Maria.slice(0,4),'el_MariaMoody_more.mp3'],[...E.Beatrice.slice(0,4),'el_Beatrice_more.mp3'],[...E.Melanie.slice(0,4),'el_Melanie_more.mp3']]);
 document.getElementById('sl').innerHTML=r([E.Jane,E.Linda,E.Beatrice,E.Fernanda,E.Melanie,E.Jo]);
 document.getElementById('el').innerHTML=r([E.Maria,E.Michelle]);
 }</script></body></html>
