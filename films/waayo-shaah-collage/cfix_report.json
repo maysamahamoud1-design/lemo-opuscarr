@@ -1,0 +1,228 @@
+{
+ "s04": {
+  "best": "s04_0.5_1.wav",
+  "score": 0.126,
+  "cer": 0.126,
+  "c_heard": "1/1",
+  "heard": "nh ska uk wuxuu sheedaa in qofka weyn uusan maalintii cunin wax ka badhan sodongaraam oo sankor lagu daray ah kudawaad toddoba qaadho",
+  "all": [
+   [
+    0.126,
+    "s04_0.5_1.wav"
+   ],
+   [
+    0.151,
+    "s04_0.0_4.wav"
+   ],
+   [
+    0.176,
+    "s04_0.5_2.wav"
+   ],
+   [
+    0.293,
+    "s04_0.0_2.wav"
+   ],
+   [
+    0.31,
+    "s04_0.0_1.wav"
+   ],
+   [
+    0.352,
+    "s04_0.0_3.wav"
+   ]
+  ]
+ },
+ "s05": {
+  "best": "s05_0.5_2.wav",
+  "score": 0.052,
+  "cer": 0.052,
+  "c_heard": "1/1",
+  "heard": "hadii aad maalintii cabtu saddex koob koob walbana saddex qaadu ku shugto waa saqaal qaado intaas oo shaah keliya",
+  "all": [
+   [
+    0.052,
+    "s05_0.5_2.wav"
+   ],
+   [
+    0.062,
+    "s05_0.0_4.wav"
+   ],
+   [
+    0.073,
+    "s05_0.0_3.wav"
+   ],
+   [
+    0.083,
+    "s05_0.5_1.wav"
+   ],
+   [
+    0.375,
+    "s05_0.0_2.wav"
+   ],
+   [
+    0.5,
+    "s05_0.0_1.wav"
+   ]
+  ]
+ },
+ "s06": {
+  "best": "s06_0.0_4.wav",
+  "score": 0.084,
+  "cer": 0.084,
+  "c_heard": "3/3",
+  "heard": "sunkorta badhan waxay kordisaa miisaanka cabbitaan na damacaanka badhanna waxay kordiyaan khatarta sunkorowga nuuca labaad",
+  "all": [
+   [
+    0.084,
+    "s06_0.0_4.wav"
+   ],
+   [
+    0.093,
+    "s06_0.0_1.wav"
+   ],
+   [
+    0.103,
+    "s06_0.0_2.wav"
+   ],
+   [
+    0.112,
+    "s06_0.5_1.wav"
+   ],
+   [
+    0.112,
+    "s06_0.5_2.wav"
+   ],
+   [
+    0.14,
+    "s06_0.0_3.wav"
+   ]
+  ]
+ },
+ "s08": {
+  "best": "dhaawici spelled دَاوِعِي, seed 1 stab 0",
+  "cer": 0.12,
+  "c_heard": "2/2"
+ },
+ "s09": {
+  "best": "s09_0.0_7.wav",
+  "score": 0.105,
+  "cer": 0.105,
+  "c_heard": "2/2",
+  "heard": "shaahaha joojan tudubaad kasta halqaadu kadam koobiyar isticmaal oo xayliyo qorfe kudarsi u u macaanaado sidoo kale iska baar sunkortadiiga",
+  "all": [
+   [
+    0.105,
+    "s09_0.0_7.wav"
+   ],
+   [
+    0.113,
+    "s09_0.5_3.wav"
+   ],
+   [
+    0.129,
+    "s09_0.0_8.wav"
+   ],
+   [
+    0.153,
+    "s09_0.0_5.wav"
+   ],
+   [
+    0.169,
+    "s09_0.0_1.wav"
+   ],
+   [
+    0.177,
+    "s09_0.0_6.wav"
+   ],
+   [
+    0.212,
+    "s09_0.5_4.wav"
+   ],
+   [
+    0.212,
+    "s09_1.0_1.wav"
+   ],
+   [
+    0.269,
+    "s09_0.0_4.wav"
+   ],
+   [
+    0.325,
+    "s09_0.0_2.wav"
+   ],
+   [
+    0.476,
+    "s09_0.0_3.wav"
+   ],
+   [
+    0.508,
+    "s09_0.5_1.wav"
+   ],
+   [
+    0.508,
+    "s09_0.5_2.wav"
+   ]
+  ]
+ },
+ "s10": {
+  "best": "s10_0.0_8.wav",
+  "score": 0.132,
+  "cer": 0.132,
+  "c_heard": "1/1",
+  "heard": "talo caafi maadmaha la taso daktarkaga",
+  "all": [
+   [
+    0.132,
+    "s10_0.0_8.wav"
+   ],
+   [
+    0.184,
+    "s10_0.5_4.wav"
+   ],
+   [
+    0.184,
+    "s10_1.0_1.wav"
+   ],
+   [
+    0.237,
+    "s10_0.0_7.wav"
+   ],
+   [
+    0.263,
+    "s10_0.0_2.wav"
+   ],
+   [
+    0.289,
+    "s10_0.5_3.wav"
+   ],
+   [
+    0.334,
+    "s10_0.0_1.wav"
+   ],
+   [
+    0.342,
+    "s10_0.0_3.wav"
+   ],
+   [
+    0.342,
+    "s10_0.5_2.wav"
+   ],
+   [
+    0.368,
+    "s10_0.0_4.wav"
+   ],
+   [
+    0.387,
+    "s10_0.5_1.wav"
+   ],
+   [
+    0.421,
+    "s10_0.0_5.wav"
+   ],
+   [
+    0.421,
+    "s10_0.0_6.wav"
+   ]
+  ]
+ }
+}
