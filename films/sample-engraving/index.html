@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sample · Copperplate Engraving · El Niño</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+@font-face{font-family:Play;src:url(fonts/Playfair.ttf);font-weight:400 900}
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="geo.js"></script>
+<script type="module">
+// Sample frame for the owner: Waayo #08 (El Niño) as a copperplate plate, 9:16. Fahaan blue and red arrive as hand washes;
+// the Fahaan field-notes caption and the WAAYO tag sit on top, unchanged.
+import { B, Wash, drawSheet, engraveText, writeScript } from './engine/index.js';
+import { roundelFrame, borderInk } from './engine/plate.js';
+const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
+await Promise.all(['600 40px "Bodoni Moda"', 'italic 500 40px "Bodoni Moda"', '400 40px "Pinyon Script"', '800 40px Play', '800 30px Mont'].map((f) => document.fonts.load(f)));
+
+// the map: lon 38–56, lat 14 → −4, in a frame
+const MX0 = 90, MY0 = 560, K = 50, X = (lo) => MX0 + (lo - 38) * K, Y = (la) => MY0 + (14 - la) * K, FR = [MX0, MY0, MX0 + 18 * K, MY0 + 18 * K];
+const toXY = (poly) => B.resample(poly.map(([lo, la]) => [X(lo), Y(la)]), 5);
+const land = window.HORN.map(toXY).filter((p) => p.length > 8), som = window.SOM.map(toXY);
+const inFrame = (p) => p.some(([x, y]) => x > FR[0] - 200 && x < FR[2] + 200 && y > FR[1] - 200 && y < FR[3] + 200);
+const L = land.filter(inFrame);
+const ink = new B.Ink();
+// sea: fine ruled lines, closer together toward the coast
+const sea = [[FR[0], FR[1]], [FR[2], FR[1]], [FR[2], FR[3]], [FR[0], FR[3]]];
+ink.group('sea'); B.hatch(ink, [sea], { angle: 0, spacing: 7, tone: () => 0.32, thr: 0.1, wMax: 0.9, excl: L, seed: 3, swell: 0.4 });
+// coast ripples: the chart-maker's water lines
+ink.group('rip'); for (const p of L) for (let k = 1; k <= 5; k++) { const r = B.offsetRing(p, -k * 7); B.stroke(ink, [...r, r[0]], 0.9 - k * 0.12); }
+// land: hatching, darker over the Ethiopian highlands
+const hi = (x, y) => Math.exp(-(((x - X(39)) ** 2) + ((y - Y(8.5)) ** 2)) / (2 * 170 ** 2));
+ink.group('ol'); for (const p of L) B.outline(ink, p, { w: 2.2, light: [-0.6, -0.7], seed: 2 });
+ink.group('h1'); B.hatch(ink, L, { angle: -0.7, spacing: 6, tone: (x, y) => 0.22 + 0.6 * hi(x, y), thr: 0.12, wMax: 1.6, excl: som, seed: 4 });
+ink.group('h2'); B.hatch(ink, L, { angle: 0.35, spacing: 6.6, tone: (x, y) => 0.22 + 0.6 * hi(x, y), thr: 0.5, wMax: 1.2, excl: som, seed: 5 });
+// Somalia: its own, closer hatching and a heavier outline
+ink.group('sol'); for (const p of som) B.outline(ink, p, { w: 3.0, light: [-0.6, -0.7], seed: 7 });
+ink.group('sh1'); B.engraveTone(ink, som, { angle: 0.9, spacing: 4.6, tone: () => 0.6, t2: 0.5, t3: null, wMax: 1.4, seed: 8 });
+// rivers
+ink.group('riv'); for (const R of [[[39.6, 5.6], [40.8, 4.7], [42.05, 4.17], [42.35, 3.3], [42.3, 2.4], [42.5, 1.4], [42.6, .6], [42.55, -.2]], [[42.5, 7.0], [43.55, 5.95], [44.6, 5.2], [45.2, 4.74], [45.5, 3.8], [45.5, 2.78], [45.12, 2.14], [44.4, 1.6], [43.6, 1.0], [42.9, .55]]]) B.stroke(ink, B.resample(R.map(([a, b]) => [X(a), Y(b)]), 4), 1.8);
+// frame of the map
+const fink = new B.Ink(); fink.group('fr'); borderInk(fink, [FR[0] - 8, FR[1] - 8, FR[2] + 8, FR[3] + 8], { gap: 6 }); borderInk(fink, [44, 44, W - 44, H - 44]); fink.schedule(['fr'], 0, 0.8, { conc: 4 }); fink.build();
+// roundel: the warm Pacific, engraved as a small globe
+const RC = [800, 400], RR = 140; const gink = new B.Ink();
+const globe = B.ellipse(RC[0], RC[1], RR - 14, RR - 14);
+gink.group('g1'); B.engraveTone(gink, globe.polys, { angle: -0.5, spacing: 5, tone: B.sphereTone(RC[0], RC[1], RR - 14, RR - 14, { base: 0.1 }), wMax: 1.5, seed: 9, g: 'g1' });
+gink.schedule(['g1', 'g12', 'g13'], 2.6, 3.8, { conc: 50 }); gink.build(); ink.schedule(['ol', 'sol'], 0.3, 1.6, { conc: 6 }); ink.schedule(['rip'], 0.9, 2.2, { conc: 30 }); ink.schedule(['sea'], 1.0, 2.6, { conc: 60 });
+ink.schedule(['h1', 'sh1'], 1.4, 3.0, { conc: 60 }); ink.schedule(['h2'], 2.4, 3.4, { conc: 60 }); ink.schedule(['riv'], 2.6, 3.2, { conc: 2 });
+ink.build();
+// hand washes: Fahaan blue over Somalia's flooded south, Fahaan red over the warm sea, red on the Pacific
+const wash = new Wash({ scale: 1 });
+const southSom = som.map((p) => { const n = p.length, inS = p.map(([, y]) => y > Y(5)); let st = inS.findIndex((v, i) => v && !inS[(i - 1 + n) % n]); if (st < 0) return []; const out = []; for (let k = 0; k < n; k++) { const i = (st + k) % n; if (!inS[i]) break; out.push(p[i]); } return out; }).filter((p) => p.length > 10);
+wash.add({ path: B.toPath(southSom.map((pts) => ({ pts, closed: true }))), polys: southSom, color: '#4189DD', origin: [X(43), Y(2)], t0: 4.0, dur: 1.2, alpha: 0.72 });
+const warm = B.ellipse(X(52.3), Y(2.5), 200, 300); wash.add({ path: warm.path, polys: warm.polys, color: '#D64045', origin: [X(53), Y(2)], t0: 3.7, dur: 1.4, alpha: 0.42 });
+const pool = B.ellipse(RC[0] - 40, RC[1] + 20, 70, 40); wash.add({ path: pool.path, polys: pool.polys, color: '#D64045', origin: [RC[0] - 40, RC[1] + 20], t0: 3.9, dur: 1, alpha: 0.75 });
+
+const cl = (x) => Math.min(1, Math.max(0, x));
+window.render = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); drawSheet(ctx, { W, H, plate: [36, 36, W - 36, H - 36] });
+  // white halo around the roundel
+  ctx.fillStyle = '#f1e8d2'; ctx.beginPath(); ctx.arc(RC[0], RC[1], RR + 10, 0, Math.PI * 2); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.rect(FR[0], FR[1], FR[2] - FR[0], FR[3] - FR[1]); ctx.arc(RC[0], RC[1], RR + 10, 0, Math.PI * 2, true); ctx.clip();
+  wash.draw(ctx, t); ink.draw(ctx, t); ctx.restore();
+  fink.draw(ctx, t);
+  ctx.save(); ctx.fillStyle = '#f1e8d2'; ctx.beginPath(); ctx.arc(RC[0], RC[1], RR, 0, Math.PI * 2); ctx.fill(); ctx.clip(); wash.draw(ctx, t); gink.draw(ctx, t); ctx.restore();
+  roundelFrame(ctx, RC[0], RC[1], RR, { p: cl((t - 2.4) / 0.8) });
+  // lettering
+  engraveText(ctx, 'PLATE VIII', 120, 150, { size: 22, weight: 600, track: 0.3, align: 'left', p: (t - 0.2) / 0.6 });
+  engraveText(ctx, 'EL NIÑO', 120, 250, { size: 92, weight: 700, track: 0.08, align: 'left', p: (t - 0.4) / 1.0 });
+  engraveText(ctx, 'Wiilka yar · Badweynta Hindiya', 122, 310, { size: 34, italic: true, align: 'left', p: (t - 1.0) / 1.0 });
+  writeScript(ctx, 'Kulaylka badda ayaa roob keena', 122, 400, { size: 40, align: 'left', p: (t - 1.6) / 1.4 });
+  engraveText(ctx, 'BAASIFIGGA', RC[0], RC[1] - RR - 22, { size: 20, weight: 600, track: 0.25, p: (t - 3.0) / 0.6 });
+  engraveText(ctx, 'SOOMAALIYA', X(46.2), Y(6.2), { size: 26, weight: 700, track: 0.22, p: (t - 2.2) / 0.8 });
+  engraveText(ctx, 'ITOOBIYA', X(39.8), Y(8.8), { size: 22, weight: 600, track: 0.22, p: (t - 2.4) / 0.8 });
+  engraveText(ctx, 'Badweynta Hindiya', X(52.5), Y(-1.8), { size: 30, italic: true, p: (t - 2.6) / 0.8 });
+  engraveText(ctx, 'Fahaan del.', 120, FR[3] + 60, { size: 18, italic: true, align: 'left', p: (t - 3) / 0.6 });
+  engraveText(ctx, 'Natural Earth · NOAA sculp.', FR[2], FR[3] + 60, { size: 18, italic: true, align: 'right', p: (t - 3) / 0.6 });
+  // Fahaan: WAAYO tag + field-notes caption (unchanged from the owner's style)
+  ctx.save(); ctx.font = '800 30px Mont'; const tw = ctx.measureText('WAAYO #08').width + 28; ctx.fillStyle = '#4189DD'; ctx.fillRect(W - 60 - tw, 96, tw, 48); ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('WAAYO #08', W - 74, 122); ctx.restore();
+  const cp = cl((t - 1.2) / 0.3); if (cp > 0) { ctx.save(); ctx.globalAlpha = cp; ctx.translate(W / 2, 1715); ctx.rotate(-0.012);
+    const words = [['Badweynta', 0], ['HINDIYA', 1], ['ayaa', 0], ['kululaysa.', 0]]; ctx.font = '800 80px Play'; let tot = 0; const ws = words.map(([w, k]) => { ctx.font = k ? '900 70px Play' : '800 80px Play'; return ctx.measureText(w).width; }); tot = ws.reduce((a, b) => a + b, 0) + 3 * 26;
+    const cw = Math.min(1000, tot + 120), sc = Math.min(1, 880 / tot); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8; ctx.fillStyle = '#f4efe2'; ctx.fillRect(-cw / 2, -70, cw, 140); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#4189DD'; ctx.fillRect(-cw / 2, -70, 10, 140); ctx.strokeStyle = 'rgba(214,64,69,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-cw / 2 + 44, -70); ctx.lineTo(-cw / 2 + 44, 70); ctx.stroke();
+    ctx.scale(sc, sc); let x = -tot / 2 + 20; words.forEach(([w, k], i) => { ctx.font = k ? '900 70px Play' : '800 80px Play'; if (i === 2) { ctx.fillStyle = 'rgba(255,210,63,.88)'; ctx.fillRect(x - 6, -34, ws[i] + 12, 64); } ctx.fillStyle = k ? '#1d4f9c' : '#111'; ctx.textBaseline = 'middle'; ctx.fillText(w, x, 4); x += ws[i] + 26; });
+    ctx.restore(); }
+};
+window.DUR = 6; window.READY = true;
+</script></body></html>
