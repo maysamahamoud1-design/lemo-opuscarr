@@ -1,0 +1,12 @@
+{
+ "slug": "fahaan-hologram",
+ "en": "Fahaan — Somali Hologram Documentary",
+ "cn": "Fahaan 索马里全息纪录",
+ "based_on": "hologram-hud",
+ "borrows": ["map-explainer", "satellite-briefing"],
+ "size": "1080x1920",
+ "created": "2026-12-19",
+ "default": true,
+ "line": "The owner's default style: a glowing 3D globe and contour-line terrain of real geography on deep navy, particle currents, clouds and rain, faceless Somali figures, documentary camera moves with no cuts, 1–2-word Somali captions with gold key words, handwritten notes and a spoon-clink opening; no music.",
+ "line_cn": "频道默认风格：深海军蓝上的发光 3D 地球与真实地形等高线、粒子气流、云和雨、无脸的索马里传统服饰人物，纪录片式运镜不剪切，一次一两个词的索马里语字幕（关键词金色）、手写笔记和勺子敲杯开场；没有音乐。"
+}

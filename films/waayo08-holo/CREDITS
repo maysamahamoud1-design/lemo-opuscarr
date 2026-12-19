@@ -1,0 +1,10 @@
+Waayo #08 · El Niño (Fahaan — Somali Hologram Documentary) — Fahaan channel. The film and its script belong to the channel owner.
+
+Voice: Microsoft Azure AI Speech, neural voice so-SO-MuuseNeural, generated with the channel owner's own Azure Speech resource, under Microsoft's terms.
+Fonts: Montserrat (The Montserrat Project Authors), DM Mono (The DM Mono Project Authors) and Caveat (The Caveat Project Authors), SIL Open Font License 1.1 — fonts/*-OFL.txt.
+3D: three.js r170 (MIT licence), rendered in a headless browser.
+Map shapes: Natural Earth (public domain), via the world-atlas package 2.0.2 (ISC licence).
+Terrain: elevation from the AWS Terrain Tiles open dataset (Mapzen/Tilezen; SRTM, GMTED and ETOPO sources), as prepared for films/somali-rains.
+Sound effects: synthesised in code from filtered noise (spoon clink, deep whooshes, ticks, thuds, ding, rain, wind, waves, rumble). No samples, no music, no instruments.
+Code: adapted from the Lemo-Opuscar library (core/ render and audio tools), MIT licence.
+Facts: NOAA; University of Bristol; NRC; WHO (as given by the channel owner).
