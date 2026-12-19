@@ -1,0 +1,8 @@
+Waayo #08 · El Niño (Fahaan — Somali Archive Documentary) — Fahaan channel. The film and its script belong to the channel owner.
+
+Media: supplied by the channel owner (M1 their own clip; M2 and M6 NASA; M3 NOAA; M4 Wikimedia Commons; M5 historic map; M7 their handwriting). Each source is named on screen.
+Voice: Microsoft Azure AI Speech, neural voice so-SO-MuuseNeural, the channel owner's own Azure Speech resource.
+Fonts: Montserrat, Playfair Display, SIL Open Font License 1.1 — fonts/*-OFL.txt.
+Sound effects: synthesised in code from filtered noise (spoon clink, swipes, paper, thuds, rain, waves, wind). No samples, no music, no instruments.
+Code: adapted from the Lemo-Opuscar library (core/ render and audio tools), MIT licence.
+Facts: NOAA; University of Bristol; NRC (2023: 1.2 million displaced); FAO GIEWS (2025 Deyr failed); FAO/UNICEF/NRC 2026 El Niño flood warnings.
