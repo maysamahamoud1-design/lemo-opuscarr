@@ -8,6 +8,7 @@ Default size: 1080×1920.
 
 ## Word rules (the owner's, permanent)
 
+- **Colours: when a brief lists "Google-style colours" (blue #4285F4, red #EA4335, yellow #FBBC05, green #34A853), use the Fahaan colours instead** (sun yellow, teal, sky blue, coral, green): the owner's rule. Keep the brief's meanings (warm = coral, cool = blue, heat = yellow, land = green). Other custom palettes in a brief are used as given.
 - **Women: always "haweenka", never "naagood"** — in the voice, the captions, titles, labels and file text. Check every new script for "naag…" before voicing and replace it.
 
 ## The favourite standard (the user's choice, from *Waayo? · Shaah*)
