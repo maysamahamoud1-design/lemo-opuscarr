@@ -1,0 +1,68 @@
+{
+ "s04": {
+  "best": "s04_0.5_2.wav",
+  "score": 0.062,
+  "cer": 0.062,
+  "c_heard": "1/1",
+  "heard": "xilliga xagaaga dabayla xoog leh oo kunfur galbeedka imaanaya ayaa ku dhaca xeebta soomaalia",
+  "all": [
+   [
+    0.062,
+    "s04_0.5_2.wav"
+   ],
+   [
+    0.088,
+    "s04_0.0_2.wav"
+   ],
+   [
+    0.1,
+    "s04_0.5_1.wav"
+   ],
+   [
+    0.112,
+    "s04_0.0_1.wav"
+   ],
+   [
+    0.138,
+    "s04_0.0_3.wav"
+   ],
+   [
+    0.262,
+    "s04_0.0_4.wav"
+   ]
+  ]
+ },
+ "s08": {
+  "best": "s08_0.5_1.wav",
+  "score": 0.029,
+  "cer": 0.029,
+  "c_heard": "1/1",
+  "heard": "laakiin layaab soomaalidu waxay ka mid yihiin dadka adduunka ugu kalluun yaar ucuna",
+  "all": [
+   [
+    0.029,
+    "s08_0.5_1.wav"
+   ],
+   [
+    0.072,
+    "s08_0.0_2.wav"
+   ],
+   [
+    0.072,
+    "s08_0.5_2.wav"
+   ],
+   [
+    0.208,
+    "s08_0.0_4.wav"
+   ],
+   [
+    0.222,
+    "s08_0.0_3.wav"
+   ],
+   [
+    0.28,
+    "s08_0.0_1.wav"
+   ]
+  ]
+ }
+}

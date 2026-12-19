@@ -1,0 +1,8 @@
+Waayo #03 · Kalluunka (Fahaan collage). The film and its script belong to the channel owner.
+Voice: ElevenLabs "Salma" (eleven_v3), atempo 1.25. C words voiced as ʿayn (ع) via Arabic-script spelling, takes picked by MMS Somali ASR (tools/cfix.py); captions by forced alignment (tools/align.py).
+Maps: Sentinel-2 cloudless by EOX (s2maps.eu), CC BY 4.0, contains modified Copernicus Sentinel data. Coastline: Natural Earth (public domain).
+Photos (Wikimedia Commons): Yellowfin tuna, NOAA/OAR National Undersea Research Program (public domain); Diatoms through the microscope, Prof. Gordon T. Taylor, Stony Brook University / NOAA (public domain);
+Pacific sardines, Donald P. Brutzman, Naval Postgraduate School (CC BY-SA); SeaWiFS global biosphere, SeaWiFS Project, NASA GSFC and ORBIMAGE (public domain).
+Facts: coastline ~3,333 km, longest in mainland Africa (FAO); "the world's strongest seasonal upwelling", Jun–Sep (National Oceanography Centre, UK);
+fish eaten ~3.3 kg per person a year in Somalia (FAO 2014 infographic) vs ~20 kg world average (FAO SOFIA 2024: 20.7 kg).
+Sound: effects synthesised in code (sea, wind, splash, paper, swipes). No music.
