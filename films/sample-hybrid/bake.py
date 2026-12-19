@@ -81,6 +81,19 @@ def ransom(cv, word, x, y, seed=12, size=1.0):
         C.place(cv, s, x + s.shape[1] / 2, y + r.uniform(-12, 12), deg=r.uniform(-6, 6), shadow=.3, sblur=4, sd=(4, 6))
         x += s.shape[1] - 4
 
+def title(cv, word, x, y, seed=2):
+    """The chosen title: one blue paper strip, white Montserrat 900 capitals (x = left edge, y = centre)."""
+    f = F('Montserrat.ttf', 124)
+    try: f.set_variation_by_axes([900])
+    except Exception: pass
+    track, pad = 4, (36, 12); asc, desc = f.getmetrics()
+    w, h = int(f.getbbox(word)[2] + track * (len(word) - 1) + pad[0] * 2), int(asc + desc + pad[1] * 2)
+    m = np.zeros((h + 16, w + 16), bool); m[8:-8, 8:-8] = True; b, fr = C.torn(m, rough=1.3, seed=seed, amp=.25)
+    im = Image.new('RGB', (w + 16, h + 16), tuple(int(c) for c in BLUE)); d = ImageDraw.Draw(im); xx = 8 + pad[0]
+    for ch in word: d.text((xx, 8 + pad[1]), ch, font=f, fill=(255, 255, 255)); xx += f.getlength(ch) + track
+    s = np.dstack([np.asarray(im, float), np.maximum(b, fr)])
+    C.place(cv, s, x + s.shape[1] / 2, y, deg=-1, shadow=.35, sblur=4, sd=(5, 7))
+
 def marker_arrow(img, pts, colour=(214, 64, 69), w=12, dash=None):
     d = ImageDraw.Draw(img); P = [tuple(p) for p in pts]
     for i in range(len(P) - 1):
@@ -117,7 +130,7 @@ def done(cv, name, words, hl, sec, arrow=None):
 cv = page()
 C.flat_paper(cv, C.poly_mask(H_, W_, [(-40, 1010), (1120, 950), (1120, 1520), (-40, 1580)]), BLUE, seed=4, rough=5, mottle=.03)   # sea sheet
 C.flat_paper(cv, C.ellipse_mask(H_, W_, 790, 700, 230, 230), RED, seed=6, rough=5, mottle=.03)                                   # the warm water
-ransom(cv, 'EL NIÑO', 100, 290)
+title(cv, 'EL NIÑO', 80, 290)
 s = slip('Wiilka yar · Badweynta Baasifigga', F('CourierPrime-Regular.ttf', 40), seed=30); C.place(cv, s, 470, 435, deg=-1.5, shadow=.3)
 # the Earth in colour, cut round
 g2 = rgb('M2.jpg'); circ = lambda h, w: np.hypot(*np.mgrid[:h, :w][::-1] - np.array([w / 2, h / 2])[:, None, None]) < min(h, w) * .47
@@ -139,7 +152,7 @@ done(cv, 'hybrid-A.jpg', ['Biyaha', 'kulul', 'ayaa', 'guura.'], 2, 2)
 
 # ---------- B: Somalia ----------
 cv = page()
-ransom(cv, 'DEYR', 110, 290, seed=40)
+title(cv, 'DEYR', 80, 290, seed=40)
 C.place(cv, slip('Badweynta Hindiya · Okt–Dis', F('CourierPrime-Regular.ttf', 40), seed=41), 440, 430, deg=1.2, shadow=.3)
 # the engraved map with its hand washes, cut out as one printed piece
 em = rgb('engraved.jpg')[556:1465, 86:995]
