@@ -42,7 +42,7 @@ A label block changes only when the subject changes; line 3 changes with every i
 
 ## 5. Captions
 
-Word-by-word Somali captions in the lower third (≈ 91 % of the height for the baseline, above the Shorts buttons' safe area... keep ≥ 150 px from the bottom): Montserrat 900 ≈ 84 px (auto-fit to 960 px), white with a thick dark outline; the last 2–3 spoken words shown, **the current word gold `#FFD23F`** with a small pop. Word times come from the voice. Deliver `subtitles_so.srt`.
+Word-by-word Somali captions in the lower third (baseline ≈ 1740 px of 1920, keeping ≥ 150 px clear above the bottom edge for the Shorts buttons): Montserrat 900 ≈ 84 px (auto-fit to 960 px), white with a thick dark outline; the last 2–3 spoken words shown, **the current word gold `#FFD23F`** with a small pop. Word times come from the voice. Deliver `subtitles_so.srt`.
 
 ## 6. Personal signature
 
