@@ -1,0 +1,105 @@
+{
+ "s02": {
+  "best": "s02_0.0_3.wav",
+  "score": 0.061,
+  "cer": 0.061,
+  "c_heard": "1/1",
+  "heard": "waa elninyo kumanaan kiloomitir ka foog badwaynta baasifiqa dabaylaha ayaa dhaciifa biyaha kulul ayaa bari u guura",
+  "all": [
+   [
+    0.061,
+    "s02_0.0_3.wav"
+   ],
+   [
+    0.082,
+    "s02_0.0_4.wav"
+   ],
+   [
+    0.092,
+    "s02_0.5_1.wav"
+   ],
+   [
+    0.102,
+    "s02_0.0_2.wav"
+   ],
+   [
+    0.122,
+    "s02_0.5_2.wav"
+   ],
+   [
+    0.143,
+    "s02_0.0_1.wav"
+   ]
+  ]
+ },
+ "s03": {
+  "best": "two halves: a_0.0_1 + b_0.0_5",
+  "c_heard": "4/4"
+ },
+ "s05": {
+  "best": "s05_0.0_1.wav",
+  "score": 0.098,
+  "cer": 0.098,
+  "c_heard": "2/2",
+  "heard": "caadaad muucan oo kale ah waxay baraka ciyn milyan qof iyo ka badhan sannadkan koon furtadaad waqooyiga abaar",
+  "all": [
+   [
+    0.098,
+    "s05_0.0_1.wav"
+   ],
+   [
+    0.109,
+    "s05_0.0_2.wav"
+   ],
+   [
+    0.12,
+    "s05_0.0_4.wav"
+   ],
+   [
+    0.151,
+    "s05_0.5_2.wav"
+   ],
+   [
+    0.162,
+    "s05_0.5_1.wav"
+   ],
+   [
+    0.315,
+    "s05_0.0_3.wav"
+   ]
+  ]
+ },
+ "s06": {
+  "best": "s06_0.5_2.wav",
+  "score": 0.123,
+  "cer": 0.123,
+  "c_heard": "1/1",
+  "heard": "sanadkii hore laaniniya ayaa dacday deer aadu engagan sidaas ayay",
+  "all": [
+   [
+    0.123,
+    "s06_0.5_2.wav"
+   ],
+   [
+    0.193,
+    "s06_0.0_4.wav"
+   ],
+   [
+    0.211,
+    "s06_0.0_2.wav"
+   ],
+   [
+    0.211,
+    "s06_0.0_3.wav"
+   ],
+   [
+    0.228,
+    "s06_0.0_1.wav"
+   ],
+   [
+    0.343,
+    "s06_0.5_1.wav"
+   ]
+  ]
+ }
+}

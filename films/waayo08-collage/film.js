@@ -111,6 +111,13 @@ add({ id: 'tape1', a: T.s05 + .3, b: tNow, x: 220, y: 600, r: -30, inn: 'pop' })
 lab('l_bel', fb, null, T.s05 + .5, tNow, { dx: 200, dy: -300, r: 3 });
 add({ id: 'k_12m', a: wt('s05', 'barakiciyeen') - .1, b: tNow, x: 290, y: 1370, r: -3, inn: 'pop' });
 source('x_landsat', T.s05 + .4, tNow);
+// the people it moved: a family walking out with what they can carry (slim cut-paper figures in Somali dress)
+{ const tB = wt('s05', 'barakiciyeen'), go = [tB + .2, tNow];
+  const walkers = [['fam_man', 850, 1290, 0], ['fam_woman', 700, 1300, 1.3], ['fam_child', 585, 1355, 2.1]];
+  for (const [id, x, y, ph] of walkers) add({ id, a: tB - .15 + ph * .05, b: tNow, x, y, walk: true, ph, path: [[go[0], 0, 0], [go[1], -70, 0]] });
+  const wom = P.find(q => q.id === 'fam_woman' && q.a > tB - 1);
+  add({ id: 'fam_bundle', a: tB + .05, b: tNow, par: wom, dx: 0, dy: -170, inn: 'pop' }); }
+
 
 // 5b · this year: south flood, north drought (to s06)
 title('t_sannadkan', tNow, T.s06);
@@ -151,6 +158,7 @@ function pose(p, t) {
   else if (p.inn === 'slap') { s *= 1 + .35 * (1 - eo(e)); al *= cl(e * 3); r += (1 - e) * -5; }
   else if (p.inn === 'pop' || p.inn === 'grow') { s *= p.inn === 'pop' ? Math.max(.01, back(e)) : Math.max(.01, eo(e)); }
   else if (p.inn === 'rise') { y += (1 - eo(e)) * 120; al *= e; }
+  if (p.walk) { const w = TW(t) * 6 + (p.ph || 0); y += -Math.abs(Math.sin(w)) * 8; r += Math.sin(w) * 2.5; }
   if (p.grow) s *= lerp(1, p.grow[2], eio(inv(tq, p.grow[0], p.grow[1])));
   if (p.path) { const [k0, k1] = p.path, u = eio(inv(tq, k0[0], k1[0])); x += lerp(k0[1], k1[1], u); y += lerp(k0[2], k1[2], u); }
   if (tq >= p.b) { const u = cl((tq - p.b) / out); if (p.out === 'swipe') { x -= eio(u) * 1350; r -= u * 4; } else if (p.out === 'fall') { y += u * u * 1600; r += u * 35; al *= 1 - u * .3; } }

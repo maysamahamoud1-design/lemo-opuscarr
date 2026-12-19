@@ -1,0 +1,240 @@
+{
+ "s01": {
+  "best": "hand-picked comma take",
+  "c_heard": "2/2"
+ },
+ "s02": {
+  "best": "s02_0.0_2.wav",
+  "score": 0.157,
+  "cer": 0.157,
+  "c_heard": "1/1",
+  "heard": "laakiin daawaci kara wadmahaaga iyo maskaxdaadha waayoodi karka lagu yera dilaaga amusan",
+  "all": [
+   [
+    0.157,
+    "s02_0.0_2.wav"
+   ],
+   [
+    0.234,
+    "s02_0.0_1.wav"
+   ],
+   [
+    0.307,
+    "s02_0.0_3.wav"
+   ],
+   [
+    0.307,
+    "s02_0.0_4.wav"
+   ],
+   [
+    0.307,
+    "s02_0.5_2.wav"
+   ],
+   [
+    0.331,
+    "s02_0.5_1.wav"
+   ]
+  ]
+ },
+ "s03": {
+  "best": "s03_0.0_2.wav",
+  "score": 0.121,
+  "cer": 0.121,
+  "c_heard": "1/1",
+  "heard": "diikarku waa marka diigu si aad u xob badan ugu rixo xididada hadii cabirkaabu yahay boqol iyo afartan saqaashan ama ka badan wac diikar",
+  "all": [
+   [
+    0.121,
+    "s03_0.0_2.wav"
+   ],
+   [
+    0.129,
+    "s03_0.5_2.wav"
+   ],
+   [
+    0.145,
+    "s03_0.0_1.wav"
+   ],
+   [
+    0.234,
+    "s03_0.0_4.wav"
+   ],
+   [
+    0.266,
+    "s03_0.0_3.wav"
+   ],
+   [
+    0.282,
+    "s03_0.5_1.wav"
+   ]
+  ]
+ },
+ "s04": {
+  "best": "s04_0.0_3.wav",
+  "score": 0.065,
+  "cer": 0.065,
+  "c_heard": "1/1",
+  "heard": "inta badan wax calaamada maa darimaysid adduunka oodan afartan iyo afar boqolkiiba dadka qabadiig karkama oga iney qabaan",
+  "all": [
+   [
+    0.065,
+    "s04_0.0_3.wav"
+   ],
+   [
+    0.112,
+    "s04_0.0_1.wav"
+   ],
+   [
+    0.271,
+    "s04_0.0_4.wav"
+   ],
+   [
+    0.533,
+    "s04_0.5_1.wav"
+   ],
+   [
+    0.617,
+    "s04_0.5_2.wav"
+   ],
+   [
+    0.692,
+    "s04_0.0_2.wav"
+   ]
+  ]
+ },
+ "s07": {
+  "best": "s07_0.0_1.wav",
+  "score": 0.101,
+  "cer": 0.101,
+  "c_heard": "1/1",
+  "heard": "xaddii aan la daaween diikarku wuxuu keeni karaa istarook wadna xanuun iyo kelyo daawacaan",
+  "all": [
+   [
+    0.101,
+    "s07_0.0_1.wav"
+   ],
+   [
+    0.114,
+    "s07_0.0_2.wav"
+   ],
+   [
+    0.152,
+    "s07_0.0_3.wav"
+   ],
+   [
+    0.239,
+    "s07_0.5_2.wav"
+   ],
+   [
+    0.289,
+    "s07_0.5_1.wav"
+   ],
+   [
+    0.315,
+    "s07_0.0_4.wav"
+   ]
+  ]
+ },
+ "s08": {
+  "best": "s08_0.0_3.wav",
+  "score": 0.11,
+  "cer": 0.11,
+  "c_heard": "4/4",
+  "heard": "tallaabada ugu horeysaa iska cadbir vii karka xitaa haddii aad caafiimaad qabto milix yar cun sucod saame oo qaado daawada xaddii dakhtarku kuu karo",
+  "all": [
+   [
+    0.11,
+    "s08_0.0_3.wav"
+   ],
+   [
+    0.118,
+    "s08_0.0_2.wav"
+   ],
+   [
+    0.118,
+    "s08_0.5_1.wav"
+   ],
+   [
+    0.148,
+    "s08_0.0_4.wav"
+   ],
+   [
+    0.163,
+    "s08_0.5_2.wav"
+   ],
+   [
+    0.228,
+    "s08_0.0_1.wav"
+   ]
+  ]
+ },
+ "s09": {
+  "best": "s09_0.0_7.wav",
+  "score": 0.105,
+  "cer": 0.105,
+  "c_heard": "1/1",
+  "heard": "talo cafii maad maaha latasho dakhtorkaaga",
+  "all": [
+   [
+    0.105,
+    "s09_0.0_7.wav"
+   ],
+   [
+    0.132,
+    "s09_0.0_8.wav"
+   ],
+   [
+    0.158,
+    "s09_1.0_1.wav"
+   ],
+   [
+    0.237,
+    "s09_0.5_2.wav"
+   ],
+   [
+    0.282,
+    "s09_0.0_2.wav"
+   ],
+   [
+    0.289,
+    "s09_1.0_2.wav"
+   ],
+   [
+    0.316,
+    "s09_0.0_1.wav"
+   ],
+   [
+    0.334,
+    "s09_0.5_1.wav"
+   ],
+   [
+    0.368,
+    "s09_0.5_3.wav"
+   ],
+   [
+    0.395,
+    "s09_0.0_3.wav"
+   ],
+   [
+    0.395,
+    "s09_0.0_4.wav"
+   ],
+   [
+    0.421,
+    "s09_0.0_6.wav"
+   ],
+   [
+    0.447,
+    "s09_0.0_5.wav"
+   ],
+   [
+    0.545,
+    "s09_0.5_5.wav"
+   ],
+   [
+    0.571,
+    "s09_0.5_4.wav"
+   ]
+  ]
+ }
+}

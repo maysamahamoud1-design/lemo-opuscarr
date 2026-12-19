@@ -4,73 +4,73 @@ window.SC = [
 "id": "s01",
 "t": 0,
 "v": 0.1,
-"vd": 1.551,
+"vd": 1.806,
 "text": "Cudur aan calaamad lahayn…",
-"end": 1.771
+"end": 2.026
 },
 {
 "id": "s02",
-"t": 1.771,
-"v": 1.871,
-"vd": 5.638,
+"t": 2.026,
+"v": 2.126,
+"vd": 6.48,
 "text": "Laakiin dhaawici kara wadnahaaga iyo maskaxdaada. Waayo dhiig-karka loogu yeeraa 'dilaaga aamusan'?",
-"end": 7.629
+"end": 8.726
 },
 {
 "id": "s03",
-"t": 7.629,
-"v": 7.729,
-"vd": 7.175,
+"t": 8.726,
+"v": 8.826,
+"vd": 7.547,
 "text": "Dhiig-karku waa marka dhiiggu si aad u xoog badan ugu riixo xididdada. Haddii cabbirkaagu yahay 140/90 ama ka badan, waa dhiig-kar.",
-"end": 15.024
+"end": 16.493
 },
 {
 "id": "s04",
-"t": 15.024,
-"v": 15.124,
-"vd": 6.795,
+"t": 16.493,
+"v": 16.593,
+"vd": 7.051,
 "text": "Inta badan wax calaamad ah ma dareemaysid. Adduunka oo dhan, 44% dadka qaba dhiig-karka ma oga inay qabaan.",
-"end": 22.039
+"end": 23.764
 },
 {
 "id": "s05",
-"t": 22.039,
-"v": 22.139,
+"t": 23.764,
+"v": 23.864,
 "vd": 12.358,
 "text": "Daraasad lagu sameeyay Soomaali ku nool Minnesota, Maraykanka: 10-kii nin, ku dhawaad 3 ayaa qaba dhiig-kar. 10-kii haweenka, ku dhawaad 2. Khatartuna way sii kordhaysaa sannad kasta oo qurbaha lagu noolaado.",
-"end": 34.617
+"end": 36.342
 },
 {
 "id": "s06",
-"t": 34.617,
-"v": 34.717,
+"t": 36.342,
+"v": 36.442,
 "vd": 6.67,
 "text": "UK-ga, dadka Madow ee qaba dhiig-karka waxay 10% uga yar yihiin dadka kale inay dhiig-karkoodu xakameysan yahay.",
-"end": 41.507
+"end": 43.232
 },
 {
 "id": "s07",
-"t": 41.507,
-"v": 41.607,
-"vd": 4.87,
+"t": 43.232,
+"v": 43.332,
+"vd": 5.28,
 "text": "Haddii aan la daaweyn, dhiig-karku wuxuu keeni karaa istaroog, wadne-xanuun, iyo kelyo dhaawacan.",
-"end": 46.597
+"end": 48.732
 },
 {
 "id": "s08",
-"t": 46.597,
-"v": 46.697,
-"vd": 9.099,
+"t": 48.732,
+"v": 48.832,
+"vd": 9.706,
 "text": "Tallaabada ugu horreysa: iska cabbir dhiig-karka, xitaa haddii aad caafimaad qabto. Milix yar cun, socod samee, oo qaado daawada haddii dhakhtarku kuu qoro.",
-"end": 55.916
+"end": 58.658
 },
 {
 "id": "s09",
-"t": 55.916,
-"v": 56.016,
-"vd": 2.57,
+"t": 58.658,
+"v": 58.758,
+"vd": 2.572,
 "text": "Talo caafimaad maaha, la tasho dhakhtarkaaga.",
-"end": 58.936
+"end": 61.68
 }
 ];
-window.DUR = 58.936;
+window.DUR = 61.68;

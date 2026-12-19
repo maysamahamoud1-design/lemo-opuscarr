@@ -1,0 +1,134 @@
+{
+ "s03": {
+  "best": "s03_0.0_3.wav",
+  "score": 0.03,
+  "cer": 0.03,
+  "c_heard": "1/1",
+  "heard": "marka korrax dumakaarka ku dhacdo jirku wuxuu sameeyaa fiitamiindii fii tamiindii wuxuu xoojiyaa lafaha iyo marqaha",
+  "all": [
+   [
+    0.03,
+    "s03_0.0_3.wav"
+   ],
+   [
+    0.04,
+    "s03_0.0_1.wav"
+   ],
+   [
+    0.05,
+    "s03_0.0_2.wav"
+   ],
+   [
+    0.17,
+    "s03_0.5_1.wav"
+   ],
+   [
+    0.2,
+    "s03_0.5_2.wav"
+   ],
+   [
+    0.24,
+    "s03_0.0_4.wav"
+   ]
+  ]
+ },
+ "s05": {
+  "best": "s05_0.5_2.wav",
+  "score": 0.095,
+  "cer": 0.095,
+  "c_heard": "1/1",
+  "heard": "dalaal sida yuukii noorwe iyo kanaada oo sumaali badani kunoo lihiin qorraxdu way daciif taxay gaar ahaan xilliga qabowga",
+  "all": [
+   [
+    0.095,
+    "s05_0.5_2.wav"
+   ],
+   [
+    0.105,
+    "s05_0.0_1.wav"
+   ],
+   [
+    0.124,
+    "s05_0.0_4.wav"
+   ],
+   [
+    0.219,
+    "s05_0.5_1.wav"
+   ],
+   [
+    0.229,
+    "s05_0.0_2.wav"
+   ],
+   [
+    0.245,
+    "s05_0.0_3.wav"
+   ]
+  ]
+ },
+ "s07": {
+  "best": "s07_0.5_2.wav",
+  "score": 0.023,
+  "cer": 0.023,
+  "c_heard": "2/2",
+  "heard": "yaraanta fiitamiindii waxay keeni kartaa daal xanuun lafaha iyo murqaha ah carruurtanaa lafo jilecsan",
+  "all": [
+   [
+    0.023,
+    "s07_0.5_2.wav"
+   ],
+   [
+    0.069,
+    "s07_0.0_4.wav"
+   ],
+   [
+    0.103,
+    "s07_0.0_3.wav"
+   ],
+   [
+    0.132,
+    "s07_0.0_2.wav"
+   ],
+   [
+    0.265,
+    "s07_0.5_1.wav"
+   ],
+   [
+    0.334,
+    "s07_0.0_1.wav"
+   ]
+  ]
+ },
+ "s09": {
+  "best": "s09_0.0_2.wav",
+  "score": 0.158,
+  "cer": 0.158,
+  "c_heard": "1/1",
+  "heard": "talu caafii maad maaha datashu dakhtorkaaga",
+  "all": [
+   [
+    0.158,
+    "s09_0.0_2.wav"
+   ],
+   [
+    0.184,
+    "s09_0.0_1.wav"
+   ],
+   [
+    0.316,
+    "s09_0.0_3.wav"
+   ],
+   [
+    0.316,
+    "s09_0.5_2.wav"
+   ],
+   [
+    0.368,
+    "s09_0.0_4.wav"
+   ],
+   [
+    0.545,
+    "s09_0.5_1.wav"
+   ]
+  ]
+ }
+}

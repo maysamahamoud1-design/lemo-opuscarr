@@ -20,57 +20,57 @@ window.SC = [
 "id": "s03",
 "t": 6.28,
 "v": 6.38,
-"vd": 7.337,
+"vd": 6.529,
 "text": "Marka qorraxdu maqaarka ku dhacdo, jirku wuxuu sameeyaa Fiitamiin D. Fiitamiin D wuxuu xoojiyaa lafaha iyo murqaha.",
-"end": 13.837
+"end": 13.029
 },
 {
 "id": "s04",
-"t": 13.837,
-"v": 13.937,
+"t": 13.029,
+"v": 13.129,
 "vd": 4.619,
 "text": "Maqaarka madow wuxuu u baahan yahay qorrax ka badan si uu u sameeyo isla qaddarka Fiitamiin D.",
-"end": 18.676
+"end": 17.868
 },
 {
 "id": "s05",
-"t": 18.676,
-"v": 18.776,
-"vd": 6.984,
+"t": 17.868,
+"v": 17.968,
+"vd": 7.37,
 "text": "Dalal sida UK, Norway iyo Canada, oo Soomaali badani ku nool yihiin, qorraxdu way daciif tahay, gaar ahaan xilliga qabowga.",
-"end": 25.88
+"end": 25.458
 },
 {
 "id": "s06",
-"t": 25.88,
-"v": 25.98,
+"t": 25.458,
+"v": 25.558,
 "vd": 4.491,
 "text": "Dharka jirka qariya iyo inaan gudaha joogno waxay sii yareeyaan qorraxda maqaarkeenna gaarta.",
-"end": 30.591
+"end": 30.169
 },
 {
 "id": "s07",
-"t": 30.591,
-"v": 30.691,
-"vd": 5.515,
+"t": 30.169,
+"v": 30.269,
+"vd": 7.362,
 "text": "Yaraanta Fiitamiin D waxay keeni kartaa daal, xanuun lafaha iyo murqaha ah, carruurtana lafo jilicsan.",
-"end": 36.326
+"end": 37.751
 },
 {
 "id": "s08",
-"t": 36.326,
-"v": 36.426,
+"t": 37.751,
+"v": 37.851,
 "vd": 4.031,
 "text": "Waydii dhakhtarkaaga baaritaanka dhiigga iyo kiniinnada Fiitamiin D, gaar ahaan xilliga qabowga.",
-"end": 40.577
+"end": 42.002
 },
 {
 "id": "s09",
-"t": 40.577,
-"v": 40.677,
-"vd": 2.313,
+"t": 42.002,
+"v": 42.102,
+"vd": 2.188,
 "text": "Talo caafimaad maaha, la tasho dhakhtarkaaga.",
-"end": 43.34
+"end": 44.64
 }
 ];
-window.DUR = 43.34;
+window.DUR = 44.64;

@@ -183,6 +183,91 @@ sat_card('p_horn', 'sat_horn', 39.0, 56.0, -2.5, 13.0, 900, {'som': (46.6, 6.6),
          'north': (48.0, 9.8), 'muq': (45.34, 2.04), 'bel': (45.2, 4.74), 'sea': (51.5, 5.0)}, border=som)
 sat_card('p_pacific', 'sat_pacific', 122, 286, -29, 29, 1000, {'asia': (128, 8), 'australia': (132, -20), 'america': (270, 15), 'peru': (282, -10),
          'west': (160, 0), 'mid': (205, 0), 'east': (255, 0)}, sat=1.1, gamma=.65)
+
+# ---------- faceless figures in traditional Somali dress: a displaced family ----------
+import math
+def drawing(w, h, fn, seed, rough=1.6):
+    """Cut paper from a flat drawing: fn(draw) paints colours on a transparent canvas at 2x; edges torn, paper mottled."""
+    im = Image.new('RGBA', (w * 2, h * 2), (0, 0, 0, 0)); fn(ImageDraw.Draw(im), 2)
+    im = im.resize((w, h), Image.LANCZOS); a = np.asarray(im, float); m = a[..., 3] > 128
+    pad = 14; M = np.zeros((h + 2 * pad, w + 2 * pad), bool); M[pad:-pad, pad:-pad] = m
+    body, fr = C.torn(M, rough=rough, seed=seed, amp=.3)
+    col = np.ones(M.shape + (3,)) * C.PAPER_HI; col[pad:-pad, pad:-pad] = np.where(m[..., None], a[..., :3], C.PAPER_HI)
+    col *= (1 + .035 * C.fbm(*M.shape, seed=seed))[..., None]
+    col = col * (1 - fr[..., None] * .7) + C.PAPER_HI * fr[..., None] * .7
+    return np.dstack([col, np.maximum(body, fr)])
+
+T3 = lambda c: tuple(int(x) for x in c)
+SKIN_L, SKIN_D = (205, 158, 118), (112, 72, 46)
+# ---------- faceless figures in traditional Somali dress (slim) ----------
+def _shade(c, f): return tuple(int(max(0, min(255, v * f))) for v in c)
+def figure(skin, cloth, cloth2, kind='man', h=430, legs='straight'):
+    """kind: 'man' (macawis, long shirt, koofiyad, shaal), 'woman' (dirac + garbasaar with fringe), 'covered' (jilbaab).
+    cloth = main garment colour, cloth2 = accent (shaal / garbasaar / pattern). No faces."""
+    u = h / 430; w = int(170 * u) + 4
+    skin, cloth, cloth2 = T3(skin), T3(cloth), T3(cloth2)
+    def fn(d, k):
+        S = lambda *p: [v * u * k for v in p]
+        cx = w / 2 / u
+        if kind == 'man':
+            # macawis: a plaid wrap from waist to ankle
+            d.polygon(S(cx - 44, 228, cx + 44, 228, cx + 48, 404, cx - 48, 404), fill=cloth)
+            for yy in range(240, 404, 22): d.line(S(cx - 47, yy, cx + 47, yy), fill=_shade(cloth, .72), width=int(5 * u * k))
+            for xx in range(-40, 48, 18): d.line(S(cx + xx, 230, cx + xx * 1.06, 402), fill=_shade(cloth, 1.25), width=int(4 * u * k))
+            d.rectangle(S(cx - 45, 226, cx + 45, 240), fill=_shade(cloth, .6))                       # the rolled waistband
+            # long white shirt (shaati)
+            d.polygon(S(cx - 40, 92, cx + 40, 92, cx + 46, 250, cx - 46, 250), fill=(246, 244, 236))
+            d.line(S(cx, 96, cx, 150), fill=(205, 200, 190), width=int(3 * u * k))
+            # sleeves and hands, close to the body
+            for s_ in (-1, 1):
+                d.polygon(S(cx + s_ * 38, 96, cx + s_ * 56, 104, cx + s_ * 58, 226, cx + s_ * 44, 226), fill=(236, 233, 224))
+                d.ellipse(S(cx + s_ * 51 - 9, 222, cx + s_ * 51 + 9, 244), fill=skin)
+            # shaal: a striped scarf over the right shoulder, falling to the waist
+            d.polygon(S(cx - 30, 92, cx - 8, 92, cx + 26, 210, cx + 6, 214), fill=cloth2)
+            for i in range(5): yy = 106 + i * 22; d.line(S(cx - 22 + i * 7.5, yy, cx - 4 + i * 7.5, yy + 4), fill=(255, 253, 248), width=int(4 * u * k))
+            # neck, head, koofiyad (embroidered cap)
+            d.rectangle(S(cx - 9, 72, cx + 9, 96), fill=skin)
+            d.ellipse(S(cx - 25, 20, cx + 25, 82), fill=skin)
+            d.chord(S(cx - 26, 12, cx + 26, 58), 180, 360, fill=(250, 250, 246)); d.rectangle(S(cx - 26, 33, cx + 26, 40), fill=(250, 250, 246))
+            for i in range(5): d.ellipse(S(cx - 20 + i * 10 - 2.5, 26, cx - 20 + i * 10 + 2.5, 31), fill=cloth2)
+            # legs and sandals
+            if legs == 'bowed':
+                d.polygon(S(cx - 46, 228, cx + 46, 228, cx + 48, 300, cx - 48, 300), fill=cloth)
+                for s_ in (-1, 1):
+                    pts = [(cx + s_ * (16 + 30 * math.sin(math.pi * t)), 300 + 104 * t) for t in np.linspace(0, 1, 12)]
+                    d.line([(x * u * k, y * u * k) for x, y in pts], fill=skin, width=int(16 * u * k), joint='curve')
+            d.rounded_rectangle(S(cx - 34, 402, cx - 6, 414), radius=4 * u * k, fill=(60, 44, 34)); d.rounded_rectangle(S(cx + 6, 402, cx + 34, 414), radius=4 * u * k, fill=(60, 44, 34))
+        elif kind == 'woman':
+            # dirac: a long flowing printed dress
+            d.polygon(S(cx - 34, 100, cx + 34, 100, cx + 56, 410, cx - 56, 410), fill=cloth)
+            r_ = np.random.default_rng(3)
+            for _ in range(46):
+                x0, y0 = r_.uniform(-60, 60), r_.uniform(140, 400)
+                if abs(x0) < 30 + (y0 - 100) * .07: d.ellipse(S(cx + x0 - 4, y0 - 4, cx + x0 + 4, y0 + 4), fill=_shade(cloth2, 1.0) if _ % 2 else (255, 253, 248))
+            # hands
+            for s_ in (-1, 1): d.ellipse(S(cx + s_ * 44 - 9, 230, cx + s_ * 44 + 9, 252), fill=skin)
+            # garbasaar: a shawl over the head and shoulders, falling to the hips, with a fringe
+            d.polygon(S(cx - 46, 70, cx + 46, 70, cx + 62, 250, cx + 30, 262, cx - 30, 262, cx - 62, 250), fill=cloth2)
+            d.ellipse(S(cx - 34, 8, cx + 34, 104), fill=cloth2)
+            for i in range(13): x0 = cx - 60 + i * 10; d.line(S(x0, 252 + (6 if 3 < i < 9 else 0), x0, 270 + (6 if 3 < i < 9 else 0)), fill=_shade(cloth2, .7), width=int(3 * u * k))
+            d.line(S(cx - 46, 120, cx + 50, 200), fill=_shade(cloth2, .8), width=int(4 * u * k))   # a fold
+            d.ellipse(S(cx - 20, 30, cx + 20, 84), fill=skin)                                           # the face, no features
+            d.rounded_rectangle(S(cx - 30, 404, cx - 6, 414), radius=4 * u * k, fill=(60, 44, 34)); d.rounded_rectangle(S(cx + 6, 404, cx + 30, 414), radius=4 * u * k, fill=(60, 44, 34))
+        else:  # covered: a jilbaab from head to feet
+            d.polygon(S(cx - 40, 60, cx + 40, 60, cx + 66, 412, cx - 66, 412), fill=cloth)
+            d.ellipse(S(cx - 36, 8, cx + 36, 110), fill=cloth)
+            d.line(S(cx - 20, 120, cx - 34, 400), fill=_shade(cloth, .8), width=int(4 * u * k)); d.line(S(cx + 22, 130, cx + 40, 400), fill=_shade(cloth, .8), width=int(4 * u * k))
+            d.ellipse(S(cx - 20, 30, cx + 20, 84), fill=skin)
+            d.polygon(S(cx - 66, 412, cx + 66, 412, cx + 62, 400, cx - 62, 400), fill=cloth2)
+    return drawing(w, int(h * 418 / 430) + 2, fn, seed=len(kind) + int(skin[0]))
+
+save('fam_man', figure(SKIN_D, (120, 84, 62), GOLD, 'man', h=340))
+save('fam_woman', figure(SKIN_D, (40, 96, 170), (245, 200, 80), 'woman', h=320))
+save('fam_child', figure(SKIN_D, RED, GOLD, 'man', h=210))
+def bundle(d, k):  # a cloth bundle carried on the head
+    d.ellipse([0, 10 * k, 120 * k, 80 * k], fill=(214, 64, 69)); d.polygon([(50 * k, 0), (70 * k, 0), (78 * k, 22 * k), (42 * k, 22 * k)], fill=(170, 40, 48))
+    for i in range(4): d.line([(14 * k + i * 28 * k, 30 * k), (26 * k + i * 28 * k, 66 * k)], fill=(255, 210, 63), width=5 * k)
+save('fam_bundle', drawing(120, 80, bundle, 77, rough=1))
 MAN['_anchors'] = ANCH
 
 # ---------- paper shapes ----------
