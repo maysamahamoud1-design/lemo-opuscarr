@@ -9,3 +9,5 @@
 | Signature | — | spoon clink, owner's handwriting photos, WAAYO #NN tag, FAHAAN watermark | owner's spec |
 | Sound | — | whoosh per image, paper rustle, thud, ambience; no music | owner's spec + channel rules |
 | Rules | — | haweenka, hook ≤ 2 s, Muuse +22 %, loop, sources | the owner's permanent channel rules |
+
+- Waayo #08: the owner prefers mostly animated scenes with 1–3 real photos as proof (STYLE.md §1).

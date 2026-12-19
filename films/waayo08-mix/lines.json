@@ -1,0 +1,30 @@
+[
+ {
+  "id": "s01",
+  "text": "Bad fog ayaa daad ku keentay Soomaaliya."
+ },
+ {
+  "id": "s02",
+  "text": "Waa El Niño, kumanaan kiloomitir ka fog. Badweynta Baasifigga, dabaylaha ayaa daciifa, biyaha kulul ayaa bari u guura.",
+  "say": "Waa El Niinyo, kumanaan kiloomitir ka fog. Badweynta Baasifigga, dabaylaha ayaa daciifa, biyaha kulul ayaa bari u guura."
+ },
+ {
+  "id": "s03",
+  "text": "Waxay dhacdaa 2 ilaa 7 sano kasta, waxayna socotaa 9 ilaa 12 bilood. Magaceeda macnihiisu waa 'Wiilka yar'.",
+  "say": "Waxay dhacdaa laba ilaa toddoba sano kasta, waxayna socotaa sagaal ilaa laba iyo toban bilood. Magaceeda macnihiisu waa, Wiilka yar."
+ },
+ {
+  "id": "s04",
+  "text": "El Niño waxay inta badan kululaysaa Badweynta Hindiya ee Soomaaliya ag taal. Biyo kulul, uumi badan, roob badan xilliga Deyrta.",
+  "say": "El Niinyo waxay inta badan kululaysaa Badweynta Hindiya ee Soomaaliya ag taal. Biyo kulul, uumi badan, roob badan xilliga Deyrta."
+ },
+ {
+  "id": "s05",
+  "text": "Daadad noocan oo kale ah waxay barakiciyeen milyan qof iyo ka badan. Sannadkan: koonfurta daad, waqooyiga abaar."
+ },
+ {
+  "id": "s06",
+  "text": "Sannadkii hore, La Niña ayaa dhacday: Deyr aad u engegan. Sidaas ayay…",
+  "say": "Sannadkii hore, La Niinya ayaa dhacday: Deyr aad u engegan. Sidaas ayay"
+ }
+]
