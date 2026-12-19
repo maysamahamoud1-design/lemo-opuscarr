@@ -1,0 +1,12 @@
+{
+ "slug": "fahaan-archive",
+ "en": "Fahaan — Somali Archive Documentary",
+ "cn": "Fahaan 索马里档案纪录",
+ "based_on": "archive-lighttable",
+ "borrows": ["news-package"],
+ "size": "1080x1920",
+ "created": "2026-12-19",
+ "default": true,
+ "line": "The owner's default style: real uploaded maps, engravings, photographs, satellite images and clips, one at a time on a dark desk with a slow Ken Burns move, hand-drawn blue/red marks on places, a stacked blue/black/white label block, blue number boxes, word-by-word Somali captions with the spoken word in gold, the owner's handwritten notes and a spoon-clink opening; no music, no 3D.",
+ "line_cn": "频道默认风格：用户上传的真实地图、版画、照片、卫星图和视频，一次一张放在深色桌面上缓慢推拉，地名处手绘蓝/红标记，蓝黑白三层标签，蓝色数字框，索马里语逐词字幕（当前词金色），用户的手写笔记和勺子敲杯开场；没有音乐，没有 3D。"
+}

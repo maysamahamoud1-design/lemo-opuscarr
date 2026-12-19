@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fahaan Archive · style frame</title>
+<style>
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Play;src:url(fonts/Playfair.ttf);font-weight:400 900}
+@font-face{font-family:Hand;src:url(fonts/Caveat.ttf);font-weight:400 700}
+html,body{margin:0;background:#111}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="icon.js"></script>
+<script>
+// Style frame for "Fahaan — Somali Archive Documentary": one image (real Sentinel-2 mosaic), Ken Burns,
+// a hand-drawn red circle, the three-line label stack, a number box, a stuck-on note, word-by-word captions.
+const W = 1080, H = 1920, BLUE = '#4189DD', RED = '#D64045', GOLD = '#FFD23F', BG = '#111111';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const img = new Image(); img.src = 'assets/sat.jpg';
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const inv = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const back = (x) => { const s = 1.6; x -= 1; return x * x * ((s + 1) * x + s) + 1; };
+window.DUR = 4;
+// the caption: word times (s)
+const CAP = [['Daadad', .3], ['noocan', .75], ['oo', 1.15], ['kale', 1.35], ['ah', 1.75], ['waxay', 1.95], ['barakiciyeen', 2.3], ['milyan', 3.0], ['qof', 3.4]];
+const KEY = /milyan|\d/;
+
+function label(y, text, font, fg, bg, padX, h, p) { // a box sliding in from the left
+  g.font = font; const w = g.measureText(text).width + padX * 2, x = 60 - (1 - eo(p)) * (w + 80);
+  g.fillStyle = bg; g.fillRect(x, y, w, h);
+  g.fillStyle = fg; g.textBaseline = 'middle'; g.fillText(text, x + padX, y + h / 2 + 2); return w;
+}
+function handLoop(cx, cy, rx, ry, p, col, wdt) { // a wobbly marker loop, drawn on
+  const N = 120, end = Math.floor(N * 1.12 * p); if (end < 2) return;
+  g.save(); g.strokeStyle = col; g.lineWidth = wdt; g.lineCap = g.lineJoin = 'round'; g.beginPath();
+  for (let i = 0; i <= end; i++) {
+    const a = -2.2 + i / N * Math.PI * 2, wob = 1 + .045 * Math.sin(i * .21) + .03 * Math.sin(i * .07 + 1) + i / N * .07;
+    const x = cx + Math.cos(a) * rx * wob, y = cy + Math.sin(a) * ry * wob;
+    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+  g.stroke(); g.restore();
+}
+window.render = function (t) {
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  // desk shadow + photo, slightly tilted, Ken Burns inside it
+  const tilt = -0.025, pw = 1000, ph = 1300, px = W / 2, py = 1000;
+  g.save(); g.translate(px, py); g.rotate(tilt);
+  g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 50; g.shadowOffsetY = 18;
+  g.fillStyle = '#ece6d8'; g.fillRect(-pw / 2 - 14, -ph / 2 - 14, pw + 28, ph + 28); g.shadowColor = 'transparent';
+  g.beginPath(); g.rect(-pw / 2, -ph / 2, pw, ph); g.clip();
+  const z = 1.0 + .08 * (t / 4), ox = -20 * (t / 4), oy = -30 * (t / 4); // slow push-in and drift
+  const k = Math.max(pw * 1.06 / img.width, ph * 1.06 / img.height) * z, iw = img.width * k, ih = img.height * k;
+  const ix = -iw / 2 + ox, iy = -ih / 2 + oy;
+  if (img.complete) g.drawImage(img, ix, iy, iw, ih);
+  const P = (u, v) => [ix + u * iw, iy + v * ih];
+  // a hand-drawn red loop around the Jubba–Shabelle valleys, a blue underline on the coast
+  const [cx, cy] = P(.42, .66);
+  handLoop(cx, cy, iw * .12, ih * .1, inv(t, .9, 2.0), RED, 11);
+  const q = 0; if (q > 0) {
+    g.save(); g.strokeStyle = BLUE; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath();
+    const [a0, b0] = P(.53, .74), [a1, b1] = P(.53 + .2 * q, .74 - .2 * q); g.moveTo(a0, b0);
+    g.quadraticCurveTo((a0 + a1) / 2 + 12, (b0 + b1) / 2 + 10, a1, b1); g.stroke(); g.restore();
+  }
+  g.restore();
+  // stuck-on handwritten note (a stand-in for the owner's photo of their handwriting)
+  const np = back(inv(t, 2.8, 3.25)); if (np > 0) {
+    g.save(); g.translate(770, 1240); g.rotate(.06); g.scale(np, np);
+    g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
+    g.fillStyle = '#f6f0df'; g.fillRect(-200, -70, 400, 140); g.shadowColor = 'transparent';
+    g.fillStyle = 'rgba(230,220,180,.75)'; g.fillRect(-55, -86, 110, 30); // tape
+    g.fillStyle = '#1d2a44'; g.font = '700 56px Hand'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('Jubba + Shabeelle', 0, 2); g.restore();
+  }
+  // label stack, top-left
+  label(170, 'DAADKA DEYRTA', '900 64px Mont', '#fff', BLUE, 26, 92, inv(t, .1, .55));
+  label(270, 'Jubba iyo Shabeelle · 2023', 'italic 600 44px Play', '#fff', '#000', 24, 74, inv(t, .3, .75));
+  label(352, 'Sawir dayax-gacmeed · Sentinel-2', '500 30px Play', '#111', '#fff', 18, 50, inv(t, .5, .95));
+  // the big number box
+  const nb = inv(t, 3.0, 3.35); if (nb > 0) {
+    const s = back(nb); g.save(); g.translate(300, 1500); g.rotate(-.02); g.scale(s, s);
+    g.fillStyle = BLUE; g.fillRect(-250, -75, 500, 150);
+    g.fillStyle = '#fff'; g.font = '900 104px Mont'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1.2M', 0, 6);
+    g.font = '800 26px Mont'; g.fillStyle = BLUE; g.fillRect(-250, 75, 300, 44); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText('QOF BARAKACAY', -236, 99);
+    g.restore();
+  }
+  // captions: word by word, the spoken word in gold, dark outline, lower third
+  const said = CAP.filter((w) => w[1] <= t); const shown = said.slice(-3);
+  if (shown.length) {
+    g.font = '900 84px Mont'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    const words = shown.map((w) => w[0]); let fs = 84; g.font = `900 ${fs}px Mont`; while (words.map((w) => g.measureText(w + ' ').width).reduce((a, b) => a + b, 0) > 960) { fs -= 4; g.font = `900 ${fs}px Mont`; } const ws = words.map((w) => g.measureText(w + ' ').width);
+    let x = (W - ws.reduce((a, b) => a + b, 0) + g.measureText(' ').width) / 2; const y = 1740;
+    words.forEach((w, i) => {
+      const cur = i === words.length - 1, pop = cur ? back(inv(t, shown[i][1], shown[i][1] + .18)) : 1;
+      g.save(); g.translate(x + ws[i] / 2, y); g.scale(.85 + .15 * pop, .85 + .15 * pop);
+      g.lineWidth = 14; g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.92)'; g.strokeText(w, -ws[i] / 2, 0);
+      g.fillStyle = cur ? GOLD : '#fff'; g.fillText(w, -ws[i] / 2, 0); g.restore(); x += ws[i];
+    });
+  }
+  // episode tag and watermark, top-right
+  g.save(); g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.font = '800 30px Mont'; const tw = g.measureText('WAAYO #09').width + 28;
+  g.fillStyle = BLUE; g.fillRect(W - 50 - tw, 92, tw, 48); g.fillStyle = '#fff'; g.fillText('WAAYO #09', W - 64, 118);
+  g.globalAlpha = .7; if (window.drawIcon) window.drawIcon(g, W - 160, 172, 26, { shadow: false });
+  g.font = '800 18px Mont'; g.letterSpacing = '4px'; g.fillStyle = '#fff'; g.fillText('FAHAAN', W - 50, 174); g.restore();
+};
+Promise.all([document.fonts.load('900 64px Mont'), document.fonts.load('italic 600 44px Play'), document.fonts.load('700 56px Hand'),
+  new Promise((r) => (img.complete ? r() : (img.onload = r)))]).then(() => { window.READY = true; });
+</script></body></html>
