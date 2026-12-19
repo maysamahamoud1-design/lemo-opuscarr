@@ -4,49 +4,49 @@ window.SC = [
 "id": "s01",
 "t": 0,
 "v": 0.1,
-"vd": 1.852,
+"vd": 1.927,
 "text": "Bad fog ayaa daad ku keentay Soomaaliya.",
-"end": 2.072
+"end": 2.147
 },
 {
 "id": "s02",
-"t": 2.072,
-"v": 2.172,
-"vd": 6.326,
+"t": 2.147,
+"v": 2.247,
+"vd": 7.049,
 "text": "Waa El Niño, kumanaan kiloomitir ka fog. Badweynta Baasifigga, dabaylaha ayaa daciifa, biyaha kulul ayaa bari u guura.",
-"end": 8.618
+"end": 9.416
 },
 {
 "id": "s03",
-"t": 8.618,
-"v": 8.718,
-"vd": 6.519,
+"t": 9.416,
+"v": 9.516,
+"vd": 7.304,
 "text": "Waxay dhacdaa 2 ilaa 7 sano kasta, waxayna socotaa 9 ilaa 12 bilood. Magaceeda macnihiisu waa 'Wiilka yar'.",
-"end": 15.357
+"end": 16.94
 },
 {
 "id": "s04",
-"t": 15.357,
-"v": 15.457,
-"vd": 6.612,
+"t": 16.94,
+"v": 17.04,
+"vd": 7.694,
 "text": "El Niño waxay inta badan kululaysaa Badweynta Hindiya ee Soomaaliya ag taal. Biyo kulul, uumi badan, roob badan xilliga Deyrta.",
-"end": 22.189
+"end": 24.854
 },
 {
 "id": "s05",
-"t": 22.189,
-"v": 22.289,
-"vd": 5.954,
+"t": 24.854,
+"v": 24.954,
+"vd": 5.788,
 "text": "Daadad noocan oo kale ah waxay barakiciyeen milyan qof iyo ka badan. Sannadkan: koonfurta daad, waqooyiga abaar.",
-"end": 28.363
+"end": 30.862
 },
 {
 "id": "s06",
-"t": 28.363,
-"v": 28.463,
-"vd": 4.321,
+"t": 30.862,
+"v": 30.962,
+"vd": 3.969,
 "text": "Sannadkii hore, La Niña ayaa dhacday: Deyr aad u engegan. Sidaas ayay…",
-"end": 33.134
+"end": 35.281
 }
 ];
-window.DUR = 33.134;
+window.DUR = 35.281;

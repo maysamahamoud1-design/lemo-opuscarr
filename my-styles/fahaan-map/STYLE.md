@@ -83,7 +83,8 @@ Transitions: dissolves through the atmosphere (globe ↔ map, with the cameras m
 - **Beds**, very low and noise-based, only where the picture shows the thing: thin high air from altitude, wind, rain hiss, sea wash, a muffled undersea hush inside a cross-section.
 - **Silence**: a near-silence before the turn; the first sound after it is one of the important ones.
 - **Mix**: the voice compressed and on top, effects ducked under it, −14 LUFS, true peak ≤ −1 dB.
-- **Voice**: Somali, Azure `so-SO-MuuseNeural` (the channel voice), short lines; each specialist term said, then explained.
+- **Voice (from Waayo #08 on, the owner's choice): ElevenLabs "Salma – Calm"** (Somali female, shared-library voice `efx5s2BTOMZXeFdQCwLN`), model `eleven_v3`, `language_code: so`, via `tts_eleven.py` (key injected by the proxy for `api.elevenlabs.io`). v3 ignores the speed setting, so speed the finished takes up with `ffmpeg atempo=1.25` (pitch kept) to reach the pace; 0.22 s between lines. Muuse (Azure) is no longer the channel voice.
+- Earlier films: Azure `so-SO-MuuseNeural`, short lines; each specialist term said, then explained.
 
 ## 8. Native moves
 

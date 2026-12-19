@@ -9,7 +9,7 @@ Default size: 1080×1920, 24 fps, 30–35 s. Reference film: `films/waayo08-holo
 
 - **Women: always "haweenka", never "naagood".** Check every script for "naag…" before voicing.
 - **Hook ≤ 2.0 s**: the first spoken line ends by 2 s; move any extra words into the start of scene 2. Hook text and movement on frame 0.
-- **Voice**: Somali, Azure `so-SO-MuuseNeural` at **+22 %**, **0.22 s** between lines. Don't slow him to reach a length.
+- **Voice (from Waayo #08 on, the owner's choice): ElevenLabs "Salma – Calm"** (Somali female, shared-library voice `efx5s2BTOMZXeFdQCwLN`), model `eleven_v3`, `language_code: so`, via `tts_eleven.py` (key injected by the proxy for `api.elevenlabs.io`). v3 ignores the speed setting, so speed the finished takes up with `ffmpeg atempo=1.25` (pitch kept) to reach the pace; 0.22 s between lines. Muuse (Azure) is no longer the channel voice.
 - **No music, no instruments.** Only sound effects; a spoon clink, a ding and a ship horn are allowed when they are used as effects.
 - **No faces.** Figures are faceless.
 - **No intro, no outro, no "follow me".** The last shot is the first shot: the film loops (check the first and last frames match).
