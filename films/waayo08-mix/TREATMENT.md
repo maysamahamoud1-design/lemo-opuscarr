@@ -17,3 +17,6 @@ Hook rule: the brief's first line ("Bad kumanaan kiloomitir ka fog ayaa…") voi
 
 ## Mix version
 The owner found the photo-only cut too bland and academic. This cut keeps the voice, the field-notes captions, the Archive colours and the label stack, and replaces most photos with animated scenes: a globe for the hook and the loop, a Pacific cross-section (warm water drifting east as the trade winds weaken), an El Niño timeline 1980–2025, an Indian Ocean map with the Deyr month strip, and a Somalia split map (north: drought, south: flood) with walking figures. Three real images stay as proof: the NOAA sea-temperature map, the 1748 raft engraving and the Landsat flood image of Beledweyne.
+
+## Revision 2 (2.5D)
+Owner feedback: text too small, clouds blending into the map, disliked the handwriting font, animations felt flat. Maps became tilted slabs with an edge and shadow, the Pacific a cut-away block, the globe shaded; clouds white with outlines floating above with shadows; all labels enlarged; handwriting font Kalam Bold.

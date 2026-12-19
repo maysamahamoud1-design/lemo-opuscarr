@@ -62,8 +62,8 @@ function standInNote() {
   x.fillStyle = '#f6f1e1'; x.fillRect(0, 0, 640, 360); x.strokeStyle = 'rgba(65,137,221,.28)'; x.lineWidth = 2;
   for (let y = 70; y < 360; y += 54) { x.beginPath(); x.moveTo(0, y); x.lineTo(640, y); x.stroke(); }
   x.strokeStyle = 'rgba(214,64,69,.45)'; x.beginPath(); x.moveTo(70, 0); x.lineTo(70, 360); x.stroke();
-  x.fillStyle = '#16233d'; x.font = '700 86px Hand'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  x.fillText('El Niño =', 360, 160); x.fillText('Wiilka yar', 360, 268);
+  x.fillStyle = '#16233d'; x.font = '700 78px Hand'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillText('El Niño =', 360, 165); x.fillText('Wiilka yar', 360, 272);
   x.strokeStyle = '#16233d'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(190, 292); x.quadraticCurveTo(360, 282, 540, 296); x.stroke();
   return cv;
 }
@@ -147,7 +147,7 @@ const LB = [
   { t: T.s06, l: ['LA NIÑA', 'Badweynta Baasifigga · 2025', 'Xog · NOAA · FAO'] },
   { t: tLoop, set: true, l: ['EL NIÑO', 'Badweynta Baasifigga', 'Khariidad · Natural Earth'] },
 ];
-const LF = ['900 62px Mont', 'italic 600 42px Play', '500 28px Play'], LY = [150, 248, 326], LH = [90, 70, 46], LP = [26, 22, 16];
+const LF = ['900 72px Mont', 'italic 700 52px Play', '600 36px Play'], LY = [140, 254, 348], LH = [104, 82, 58], LP = [28, 24, 18];
 const LC = [['#fff', BLUE], ['#fff', '#000'], ['#111', '#fff']];
 function box(i, text, p) {
   g.font = LF[i]; const w = g.measureText(text).width + LP[i] * 2, x = 56 - (1 - eo(p)) * (w + 90);
@@ -169,7 +169,7 @@ function numBox(text, sub, p, x, y, rot) {
   if (p <= 0) return; const s = back(cl(p)); g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
   g.font = '900 104px Mont'; const w = Math.max(360, g.measureText(text).width + 70);
   g.fillStyle = BLUE; g.fillRect(-w / 2, -76, w, 152); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 6);
-  if (sub) { g.font = '800 28px Mont'; const sw = g.measureText(sub).width + 32; g.fillStyle = BLUE; g.fillRect(-w / 2, 76, sw, 46); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(sub, -w / 2 + 16, 101); }
+  if (sub) { g.font = '800 36px Mont'; const sw = g.measureText(sub).width + 36; g.fillStyle = BLUE; g.fillRect(-w / 2, 76, sw, 58); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(sub, -w / 2 + 18, 107); }
   g.restore();
 }
 function numbers(t) {

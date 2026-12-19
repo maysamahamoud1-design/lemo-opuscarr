@@ -1,5 +1,5 @@
 // Waayo #08 · El Niño — animated scenes for the "mix" version (loaded after main.js; shares its globals).
-// Flat 2D in the Archive palette: dark #111 ground with a faint chart grid, cream land, Somali blue water, warning red heat,
+// 2.5D in the Archive palette (maps are tilted slabs with thickness and shadows, clouds float above with their own shadows): dark #111 ground with a faint chart grid, cream land, Somali blue water, warning red heat,
 // gold for dry land and highlights. Real images (NOAA map, 1748 engraving, NASA flood photo) stay as the "proof" moments.
 const CREAM = '#E9E2D0', INK = '#111111', SEA = '#16212c', SEA2 = '#1b2a38', MONO = (s) => `500 ${s}px Mono`;
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -12,19 +12,36 @@ function chartGrid() {
   for (let y = 0; y <= H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
   g.restore();
 }
-function monoLabel(text, x, y, size = 24, col = 'rgba(236,226,208,.7)', align = 'center', p = 1) {
-  if (p <= 0) return; g.save(); g.globalAlpha *= cl(p); g.font = MONO(size); g.letterSpacing = '3px'; g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(text, x, y); g.restore();
+function monoLabel(text, x, y, size = 24, col = 'rgba(236,226,208,.85)', align = 'center', p = 1, spacing = 2) {
+  if (p <= 0) return; size = Math.round(Math.max(26, size * 1.45));
+  g.save(); g.globalAlpha *= cl(p); g.font = `600 ${size}px Mono`; g.letterSpacing = spacing + 'px'; g.textAlign = align; g.textBaseline = 'middle';
+  if (!/^#1|rgba\(17/.test(col)) { g.strokeStyle = 'rgba(17,17,17,.9)'; g.lineWidth = size * .28; g.lineJoin = 'round'; g.strokeText(text, x, y); }
+  g.fillStyle = col; g.fillText(text, x, y); g.restore();
 }
-function pill(text, x, y, bg, fg, p, size = 30) { // a small label box (the label-stack grammar), popping in
-  if (p <= 0) return; const s = back(cl(p)); g.save(); g.translate(x, y); g.scale(s, s); g.font = `900 ${size}px Mont`;
-  const w = g.measureText(text).width + size * .9, h = size * 1.6; g.fillStyle = bg; g.fillRect(-w / 2, -h / 2, w, h);
+function pill(text, x, y, bg, fg, p, size = 30) { // a label box (the label-stack grammar), popping in, with a drop shadow
+  if (p <= 0) return; size = Math.round(size * 1.35); const s = back(cl(p)); g.save(); g.translate(x, y); g.scale(s, s); g.font = `900 ${size}px Mont`;
+  const w = g.measureText(text).width + size * .9, h = size * 1.6;
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 18; g.shadowOffsetY = 8; g.fillStyle = bg; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = 'transparent';
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 2); g.restore();
 }
-function cloud(x, y, s, a = 1) {
-  g.save(); g.globalAlpha *= a; g.fillStyle = CREAM;
-  for (const [dx, dy, r] of [[-1, .2, .55], [-.35, -.25, .75], [.35, -.1, .65], [.95, .25, .5], [0, .35, .6]]) { g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s, 0, Math.PI * 2); g.fill(); }
+// a pill on a thin pole, standing up off the ground point (gx, gy)
+function pinPill(text, gx, gy, lift, bg, fg, p, size = 30) {
+  if (p <= 0) return; const e = eo(cl(p)), top = gy - lift * e;
+  g.save(); g.globalAlpha *= cl(p * 3); g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(gx, gy, 16, 6, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = bg; g.lineWidth = 4; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx, top); g.stroke();
+  g.fillStyle = bg; g.beginPath(); g.arc(gx, gy, 7, 0, Math.PI * 2); g.fill(); g.restore();
+  pill(text, gx, top - size * .8, bg, fg, p, size);
+}
+const PUFFS = [[-1, .2, .55], [-.35, -.25, .75], [.35, -.1, .65], [.95, .25, .5], [0, .35, .6]];
+function cloud(x, y, s, a = 1) { // a puffy cloud with a dark outline, lit from above, shaded blue-grey underneath
+  if (a <= 0) return; g.save(); g.globalAlpha *= a;
+  g.fillStyle = INK; for (const [dx, dy, r] of PUFFS) { g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s + 5, 0, Math.PI * 2); g.fill(); }
+  const gr = g.createLinearGradient(0, y - s * .9, 0, y + s * .9); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.55, '#e8ecf1'); gr.addColorStop(1, '#9fb0c4');
+  g.fillStyle = gr; for (const [dx, dy, r] of PUFFS) { g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(x - .45 * s, y - .5 * s, .22 * s, 0, Math.PI * 2); g.fill();
   g.restore();
 }
+function groundShadow(x, y, rx, ry, a = .32) { if (a <= 0) return; g.save(); g.fillStyle = `rgba(0,0,0,${a})`; g.filter = 'blur(6px)'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
 function rainFrom(x0, x1, yTop, yBot, t, dens, a = 1, seed = 0) {
   if (a <= 0) return; g.save(); g.strokeStyle = BLUE; g.lineWidth = 3; g.lineCap = 'round'; g.globalAlpha *= a;
   for (let i = 0; i < dens; i++) { const x = lerp(x0, x1, hash(i + seed)), sp = 900 + hash(i + 9) * 500, y = yTop + ((hash(i + 3) * 1000 + t * sp) % (yBot - yTop));
@@ -45,7 +62,7 @@ function arrowL(x, y, len, w, a, phase) { // a wind arrow pointing west (left), 
 
 // ---------- faceless figures in Somali dress (flat, no faces) ----------
 function person(x, y, h, kind, t, dir = 1) {
-  const u = h / 10, sw = Math.sin(t * 7 + x * .05) * .55; g.save(); g.translate(x, y); g.scale(dir, 1); g.lineCap = 'round'; g.lineJoin = 'round';
+  const u = h / 10, sw = Math.sin(t * 7 + x * .05) * .55; groundShadow(x, y + 2, u * 2.6, u * .6, .45); g.save(); g.translate(x, y); g.scale(dir, 1); g.lineCap = 'round'; g.lineJoin = 'round';
   const head = () => { g.fillStyle = '#C9A57E'; g.beginPath(); g.arc(0, -u * 8.9, u * .95, 0, Math.PI * 2); g.fill(); };
   const legs = (top) => { g.strokeStyle = '#C9A57E'; g.lineWidth = u * .55; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * u * .35, top); g.lineTo(s * u * .35 + sw * s * u * 1.2, 0); g.stroke(); } };
   // bundle carried on the head
@@ -94,6 +111,7 @@ function drawGlobe(st, t) {
   chartGrid();
   const R = 420, cx = W / 2, cy = 990, lat0 = 4;
   const P = (lon, lat, lift = 1) => { const [x, y, z] = ortho(lon, lat, st.lon0, lat0); return [cx + x * R * lift, cy - y * R * lift, z]; };
+  groundShadow(cx + 30, cy + R + 80, R * .8, 34, .55);
   // sphere
   g.save(); const gr = g.createRadialGradient(cx - 120, cy - 140, 40, cx, cy, R); gr.addColorStop(0, SEA2); gr.addColorStop(1, SEA);
   g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill(); g.clip();
@@ -110,18 +128,22 @@ function drawGlobe(st, t) {
     // an outline that winds right round the hidden side of the globe would fill the whole disc: skip it
     let wind = 0; for (let i = 0; i < pts.length; i++) { const p0 = pts[i], p1 = pts[(i + 1) % pts.length]; let d = Math.atan2(p1[1] - cy, p1[0] - cx) - Math.atan2(p0[1] - cy, p0[0] - cx); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; wind += d; }
     if (Math.abs(wind) > Math.PI && !inPoly(poly, st.lon0, lat0)) continue;
+    g.save(); g.translate(4, 6); g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill(); g.restore();
     g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill();
   }
   // Somalia: floods (blue) as the arc arrives
-  if (st.som > 0) { g.save(); g.fillStyle = BLUE; g.globalAlpha = st.som; for (const poly of window.SOM) { g.beginPath(); poly.forEach(([lo, la], i) => { const [x, y] = P(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); } g.restore(); }
+  if (st.som > 0) { g.save(); g.fillStyle = BLUE; g.globalAlpha = st.som; for (const poly of window.SOM) { g.beginPath(); poly.forEach(([lo, la], i) => { const [x, y] = P(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 8; g.shadowOffsetY = 5; g.fill(); } g.restore(); }
   // the warm Pacific: a red pulse with rings
   { const [x, y, z] = P(...PAC); if (z > 0) { const f = Math.sqrt(z);
     g.save(); const rg = g.createRadialGradient(x, y, 0, x, y, 120 * f); rg.addColorStop(0, 'rgba(214,64,69,.95)'); rg.addColorStop(1, 'rgba(214,64,69,0)'); g.fillStyle = rg; g.beginPath(); g.ellipse(x, y, 150 * f, 90 * f, 0, 0, Math.PI * 2); g.fill();
     for (let k = 0; k < 3; k++) { const ph = (((st.ring / 1.1 + k / 3) % 1) + 1) % 1; g.globalAlpha = (1 - ph) * .8; g.strokeStyle = RED; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, (30 + ph * 150) * f, (18 + ph * 90) * f, 0, 0, Math.PI * 2); g.stroke(); }
     g.restore(); } }
+  // light from the upper left: the far side falls into shade
+  { const sh = g.createRadialGradient(cx - 170, cy - 190, R * .15, cx - 60, cy - 60, R * 1.25); sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(.45, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.62)'); g.fillStyle = sh; g.fillRect(cx - R, cy - R, R * 2, R * 2); }
   g.restore();
-  // rim
-  g.strokeStyle = 'rgba(236,226,208,.35)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+  // rim: a thin atmosphere
+  g.strokeStyle = 'rgba(65,137,221,.45)'; g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, R + 4, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = 'rgba(65,137,221,.14)'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R + 15, 0, Math.PI * 2); g.stroke();
   // the arc: Pacific → Somalia, lifted off the surface, drawn on
   if (st.arc > 0) {
     g.save(); g.strokeStyle = RED; g.lineWidth = 7; g.lineCap = 'round'; g.setLineDash([18, 12]); g.beginPath(); let on = false; const N = 80, end = Math.floor(N * cl(st.arc));
@@ -130,45 +152,60 @@ function drawGlobe(st, t) {
   }
   // annotations
   { const [x, y, z] = P(PAC[0], PAC[1] - 14); if (z > .2) monoLabel('BADWEYNTA BAASIFIGGA', x, y, 22, 'rgba(236,226,208,.8)', 'center', (z - .2) * 2); }
-  { const [x, y, z] = P(SOMC[0] - 3, SOMC[1] - 10); if (z > .2 && st.som > .3) pill('SOOMAALIYA', x, y, BLUE, '#fff', st.som, 24); }
-  monoLabel('DHULBARAHA · 0°', cx + R + 0, cy + 4, 18, 'rgba(236,226,208,.35)', 'right', 1);
+  { const [x, y, z] = P(SOMC[0], SOMC[1]); if (z > .2 && st.som > .3) { const px = x - 210, py = y + 150; g.save(); g.globalAlpha = cl(st.som * 2); g.strokeStyle = BLUE; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y); g.lineTo(px + 60, py - 26); g.stroke(); g.fillStyle = BLUE; g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.fill(); g.restore(); pill('SOOMAALIYA', px, py, BLUE, '#fff', st.som, 26); } }
 }
 
 // ---------- 2. the Pacific cross-section (El Niño / La Niña) ----------
 // mode: wind strength w (1 normal, ~.15 weak, 1.5 La Niña), warm position p (0 west … 1 east), cool (east upwelling 0…1)
 function drawPacific(t, st) {
   chartGrid();
-  const L = 60, Rr = 1020, top = 900, bot = 1290;
-  monoLabel('◀ GALBEED', L + 10, 470, 22, 'rgba(236,226,208,.55)', 'left'); monoLabel('BARI ▶', Rr - 10, 470, 22, 'rgba(236,226,208,.55)', 'right');
-  monoLabel('BADWEYNTA BAASIFIGGA · JEEX', W / 2, 470, 22, 'rgba(236,226,208,.8)');
-  // sea
-  g.fillStyle = SEA; g.fillRect(L, top, Rr - L, bot - top);
-  // cool upwelling in the east
+  const L = 60, Rr = 1020, top = 980, bot = 1340, D = 130, ins = 80, OY = 70; // front face, surface depth, inset, offset vs. old layout
+  monoLabel('◀ GALBEED', L + 10, 470, 22, 'rgba(236,226,208,.7)', 'left'); monoLabel('BARI ▶', Rr - 10, 470, 22, 'rgba(236,226,208,.7)', 'right');
+  monoLabel('BAASIFIGGA · JEEX', W / 2, 470, 22, CREAM);
+  const cxw = lerp(250, 790, st.p), half = lerp(260, 300, st.p), depth = lerp(170, 95, st.p);
+  const SX = (x, f) => W / 2 + (x - W / 2) * (1 - f * (1 - (Rr - L - 2 * ins) / (Rr - L))); // x on the surface at depth f (0 front → 1 back)
+  // the block's shadow on the ground
+  groundShadow(W / 2 + 20, bot + 34, (Rr - L) * .52, 30, .6);
+  // the sea surface (top face), receding
+  { const sg = g.createLinearGradient(0, top - D, 0, top); sg.addColorStop(0, '#14202b'); sg.addColorStop(1, '#27405a'); g.fillStyle = sg;
+    g.beginPath(); g.moveTo(L, top); g.lineTo(Rr, top); g.lineTo(Rr - ins, top - D); g.lineTo(L + ins, top - D); g.closePath(); g.fill();
+    g.save(); g.clip();
+    if (st.cool > 0) { const ex = SX(Rr - 60, .5), cg = g.createRadialGradient(ex, top - D / 2, 5, ex, top - D / 2, 300); cg.addColorStop(0, `rgba(65,137,221,${.8 * st.cool})`); cg.addColorStop(1, 'rgba(65,137,221,0)'); g.fillStyle = cg; g.fillRect(L, top - D, Rr - L, D); }
+    { const wx = SX(cxw, .5), wg = g.createRadialGradient(wx, top - D / 2, 5, wx, top - D / 2, half * 1.05); wg.addColorStop(0, 'rgba(214,64,69,.95)'); wg.addColorStop(.7, 'rgba(214,64,69,.55)'); wg.addColorStop(1, 'rgba(214,64,69,0)'); g.fillStyle = wg; g.save(); g.translate(wx, top - D / 2); g.scale(1, D / (half * 1.1)); g.translate(-wx, -(top - D / 2)); g.fillRect(L - 300, top - D - 400, Rr - L + 600, D + 800); g.restore(); }
+    g.strokeStyle = 'rgba(236,226,208,.16)'; g.lineWidth = 2; for (let k = 1; k < 5; k++) { const f = k / 5, y = top - D * f; g.beginPath(); for (let x = L; x <= Rr; x += 10) g.lineTo(x, y + Math.sin(x * .03 + t * 2 + k) * 3); g.stroke(); }
+    g.restore(); }
+  // the front face: water getting darker with depth
+  { const fg = g.createLinearGradient(0, top, 0, bot); fg.addColorStop(0, '#22384d'); fg.addColorStop(1, '#0a1118'); g.fillStyle = fg; g.fillRect(L, top, Rr - L, bot - top); }
   if (st.cool > 0) { const cg = g.createRadialGradient(Rr - 40, top, 10, Rr - 40, top, 420); cg.addColorStop(0, `rgba(65,137,221,${.85 * st.cool})`); cg.addColorStop(1, 'rgba(65,137,221,0)'); g.fillStyle = cg; g.fillRect(L, top, Rr - L, bot - top); }
   // the warm-water lens
-  const cxw = lerp(250, 790, st.p), half = lerp(260, 300, st.p), depth = lerp(170, 95, st.p);
   g.save(); g.beginPath(); g.rect(L, top, Rr - L, bot - top); g.clip();
-  g.fillStyle = RED; g.globalAlpha = .9; g.beginPath(); g.moveTo(cxw - half - 120, top); g.lineTo(cxw + half + 60, top);
+  { const lg = g.createLinearGradient(0, top, 0, top + depth); lg.addColorStop(0, '#e0555a'); lg.addColorStop(1, '#a8323a'); g.fillStyle = lg; }
+  g.beginPath(); g.moveTo(cxw - half - 120, top); g.lineTo(cxw + half + 60, top);
   g.bezierCurveTo(cxw + half, top + depth * .9, cxw + 40, top + depth, cxw - 40, top + depth); g.bezierCurveTo(cxw - half, top + depth, cxw - half - 80, top + depth * .5, cxw - half - 120, top); g.fill();
   g.globalAlpha = .35; g.strokeStyle = CREAM; g.lineWidth = 2; for (let i = 0; i < 3; i++) { const yy = top + 22 + i * 28; g.beginPath(); for (let x = cxw - half; x < cxw + half; x += 8) { const yv = yy + Math.sin(x * .05 + t * 3 + i) * 4; x === cxw - half ? g.moveTo(x, yv) : g.lineTo(x, yv); } g.stroke(); }
   g.restore();
-  pill('BIYO KULUL', cxw, top + depth * .45, RED, '#fff', st.warmLabel, 26);
+  g.strokeStyle = 'rgba(236,226,208,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(L, top); g.lineTo(Rr, top); g.stroke(); // the front edge catches the light
   // thermocline
-  g.save(); g.strokeStyle = 'rgba(236,226,208,.55)'; g.lineWidth = 3; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(L, st.thW); g.bezierCurveTo(L + 320, st.thW, Rr - 320, st.thE, Rr, st.thE); g.stroke(); g.restore();
-  monoLabel('XARIIQDA KULAYLKA', Rr - 20, st.thE + 30, 18, 'rgba(236,226,208,.5)', 'right');
-  // land: west (Asia/Australia) and east (South America, the Andes)
-  g.fillStyle = CREAM; g.beginPath(); g.moveTo(0, top - 70); g.lineTo(90, top - 40); g.lineTo(140, top); g.lineTo(120, H * .7); g.lineTo(0, H * .7); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(W, top - 300); g.lineTo(1040, top - 250); g.lineTo(1000, top - 120); g.lineTo(960, top); g.lineTo(975, H * .7); g.lineTo(W, H * .7); g.closePath(); g.fill();
-  monoLabel('AASIYA', 64, top - 110, 20, 'rgba(236,226,208,.7)'); monoLabel('AMEERIKA', 1010, top - 340, 20, 'rgba(236,226,208,.7)');
-  g.fillStyle = 'rgba(17,17,17,.6)'; g.fillRect(L, bot, Rr - L, 6);
+  g.save(); g.strokeStyle = 'rgba(236,226,208,.6)'; g.lineWidth = 3; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(L, st.thW + OY); g.bezierCurveTo(L + 320, st.thW + OY, Rr - 320, st.thE + OY, Rr, st.thE + OY); g.stroke(); g.restore();
+  monoLabel('XARIIQDA KULAYLKA', Rr - 140, Math.min(bot - 28, st.thE + OY + 34), 18, 'rgba(236,226,208,.75)', 'right');
+  pill('BIYO KULUL', Math.max(300, cxw), top + Math.max(46, depth * .5), RED, '#fff', st.warmLabel, 26);
+  // land blocks: west (Asia/Australia) and east (South America, the Andes), each with a darker top/back face
+  const west = [[0, top - 70], [90, top - 40], [140, top], [120, bot], [0, bot]], east = [[W, top - 300], [1040, top - 250], [1000, top - 120], [960, top], [975, bot], [W, bot]];
+  const blockLand = (pts, dx) => { g.fillStyle = '#bdb39a'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x + dx, y - D * .55) : g.moveTo(x + dx, y - D * .55))); g.closePath(); g.fill();
+    g.fillStyle = CREAM; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.strokeStyle = 'rgba(17,17,17,.45)'; g.lineWidth = 2; g.stroke(); };
+  blockLand(west, ins * .55); blockLand(east, -ins * .55);
+  monoLabel('AASIYA', 68, top + 46, 18, INK); monoLabel('AMEERIKA', 1060, top - 400, 20, CREAM, 'right');
   // the trade winds (blowing west)
-  for (let i = 0; i < 3; i++) { const y = 640 + i * 75, len = 300 * st.w, x = lerp(300, 760, i / 2) - len / 2 + 120; arrowL(x, y, len, 7 + 3 * Math.min(1, st.w), lerp(.35, 1, cl(st.w)), t * 160 * st.w); }
-  monoLabel('DABAYLAHA', W / 2, 580, 22, 'rgba(236,226,208,.8)', 'center', st.windLabel);
-  // the rain clouds sit over the warm water
-  cloud(cxw - 40, 780, 62, .95); cloud(cxw + 90, 800, 48, .85); rainFrom(cxw - 120, cxw + 140, 830, top, t, 36, .9, 11);
+  for (let i = 0; i < 3; i++) { const y = 575 + i * 62, len = 300 * Math.min(st.w, 1.25), x = lerp(230, 620, i / 2) - len / 2 + 120; arrowL(x, y, len, 8 + 3 * Math.min(1, st.w), lerp(.35, 1, cl(st.w)), t * 160 * st.w); }
+  monoLabel('DABAYLAHA', W / 2, 525, 22, CREAM, 'center', st.windLabel);
+  // the rain clouds float over the warm water; their shadows fall on the sea surface
+  const c1 = SX(cxw - 40, .5), c2 = SX(cxw + 90, .5), sy = top - D * .5;
+  groundShadow(c1, sy, 80, 16, .4); groundShadow(c2, sy + 6, 62, 13, .35);
+  rainFrom(c1 - 70, c2 + 60, 805, sy, t, 40, .95, 11);
+  cloud(c1, 790, 64, 1); cloud(c2, 808, 50, 1);
 }
 function pacificState(t, mode) {
-  if (mode === 'lanina') { const lt = t - T.s06; return { w: 1.5, p: -.08, cool: 1, thW: 1150, thE: 930, warmLabel: 1, windLabel: 1 + 0 * lt }; }
+  if (mode === 'lanina') { const lt = t - T.s06; return { w: 1.5, p: .1, cool: 1, thW: 1150, thE: 930, warmLabel: 1, windLabel: 1 + 0 * lt }; }
   const dWeak = inv(t, wt('s02', 'daciifa') - .1, wt('s02', 'daciifa') + .55), dMove = ease(inv(t, wt('s02', 'biyaha') - .1, wt('s02', 'guura') + .3));
   return { w: lerp(1, .18, dWeak), p: dMove, cool: lerp(.75, .1, dMove), thW: lerp(1110, 1040, dMove), thE: lerp(950, 1030, dMove),
     warmLabel: inv(t, wt('s02', 'biyaha'), wt('s02', 'biyaha') + .3), windLabel: inv(t, wt('s02', 'dabaylaha') - .1, wt('s02', 'dabaylaha') + .25) };
@@ -176,10 +213,10 @@ function pacificState(t, mode) {
 // the NOAA map as a proof inset (a print on the desk) with a red loop on the warm tongue
 function proofInset(t) {
   const a = wt('s02', 'kulul') + .1; if (t < a) return; const p = eo(inv(t, a, a + .35)), I = IMG.M3;
-  const w = 470, h = w * I.height / I.width; g.save(); g.translate(lerp(W + 300, 770, p), 1440); g.rotate(.035);
-  g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 30; g.shadowOffsetY = 10; g.fillStyle = PAPER; g.fillRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + 46); g.shadowColor = 'transparent';
+  const w = 440, h = w * I.height / I.width; g.save(); g.translate(lerp(W + 300, 770, p), 1480); g.rotate(.035);
+  g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 30; g.shadowOffsetY = 10; g.fillStyle = PAPER; g.fillRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + 52); g.shadowColor = 'transparent';
   g.drawImage(I, -w / 2, -h / 2, w, h);
-  g.fillStyle = '#111'; g.font = '600 18px Play'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NOAA · Nofembar 2023', -w / 2, h / 2 + 20);
+  g.fillStyle = '#111'; g.font = '700 24px Play'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NOAA · Nofembar 2023', -w / 2, h / 2 + 24);
   const P = ([u, v]) => [-w / 2 + u * w, -h / 2 + v * h]; handLoop(P, { c: [.62, .48], r: [.25, .12] }, w, h, inv(t, a + .45, a + 1.2), RED);
   g.restore();
 }
@@ -190,24 +227,30 @@ function drawTimeline(t) {
   chartGrid();
   const x0 = 90, x1 = 990, y = 1140, X = (yr) => lerp(x0, x1, (yr - 1980) / 45), lt = t - T.s03;
   const play = lerp(1980, 2025.5, ease(inv(t, V.s03 + .1, wt('s03', 'socotaa')))), zoom = ease(inv(t, wt('s03', '9') - .2, wt('s03', '9') + .5));
-  monoLabel('EL NIÑO · 1980 → 2025', W / 2, 520, 24, 'rgba(236,226,208,.85)');
-  monoLabel('kulaylka badda (°C) · ONI', x0, 590, 18, 'rgba(236,226,208,.45)', 'left');
+  monoLabel('EL NIÑO · 1980 → 2025', W / 2, 510, 24, CREAM);
+  monoLabel('kulaylka badda (°C) · ONI', x0, 575, 18, 'rgba(236,226,208,.6)', 'left');
+  // the floor: a slab the bumps stand on
+  groundShadow(W / 2, y + 30, (x1 - x0) * .55, 22, .5);
+  g.fillStyle = '#2a2f36'; g.beginPath(); g.moveTo(x0 - 30, y); g.lineTo(x1 + 30, y); g.lineTo(x1 + 30, y + 14); g.lineTo(x0 - 30, y + 14); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(236,226,208,.12)'; g.beginPath(); g.moveTo(x0 - 30, y); g.lineTo(x1 + 30, y); g.lineTo(x1 + 10, y - 40); g.lineTo(x0 - 10, y - 40); g.closePath(); g.fill();
   // axis and ticks
   g.strokeStyle = CREAM; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
-  for (let yr = 1980; yr <= 2025; yr++) { const x = X(yr), big = yr % 10 === 0; g.lineWidth = big ? 3 : 1.5; g.strokeStyle = big ? CREAM : 'rgba(236,226,208,.4)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + (big ? 18 : 9)); g.stroke(); if (big) monoLabel(String(yr), x, y + 44, 22, 'rgba(236,226,208,.7)'); }
+  for (let yr = 1980; yr <= 2025; yr++) { const x = X(yr), big = yr % 10 === 0; g.lineWidth = big ? 3 : 1.5; g.strokeStyle = big ? CREAM : 'rgba(236,226,208,.4)'; g.beginPath(); g.moveTo(x, y + 14); g.lineTo(x, y + 14 + (big ? 18 : 9)); g.stroke(); if (big) monoLabel(String(yr), x, y + 60, 22, 'rgba(236,226,208,.85)', 'center', 1, 0); }
   // the bumps, popping as the playhead passes; gaps marked in gold
   let prev = null;
   for (const [yr, pk] of NINO) {
     const p = inv(play, yr, yr + .6); if (p <= 0) { prev = null; continue; }
     const x = X(yr + .5), hgt = pk * 140 * back(p), hw = 15 + 30 * zoom * (yr === 2023);
-    g.fillStyle = RED; g.beginPath(); g.moveTo(x - hw - 10, y); g.bezierCurveTo(x - hw, y, x - hw * .6, y - hgt, x, y - hgt); g.bezierCurveTo(x + hw * .6, y - hgt, x + hw, y, x + hw + 10, y); g.closePath(); g.fill();
-    monoLabel(String(yr), x, y - hgt - 26, 19, CREAM, 'center', p);
-    if (prev) { const xa = prev, gap = yr - prevYr; g.save(); g.globalAlpha = p; g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(xa, y + 74); g.quadraticCurveTo((xa + x) / 2, y + 130, x, y + 74); g.stroke(); g.restore(); monoLabel(String(gap), (xa + x) / 2, y + 126, 20, GOLD, 'center', p); }
+    const bump = (ox, oy) => { g.beginPath(); g.moveTo(x - hw - 10 + ox, y + oy); g.bezierCurveTo(x - hw + ox, y + oy, x - hw * .6 + ox, y - hgt + oy, x + ox, y - hgt + oy); g.bezierCurveTo(x + hw * .6 + ox, y - hgt + oy, x + hw + ox, y + oy, x + hw + 10 + ox, y + oy); g.closePath(); g.fill(); };
+    g.fillStyle = '#7d2328'; bump(9, -14); g.fillStyle = '#a8323a'; bump(4, -7);
+    { const bg = g.createLinearGradient(x - hw, 0, x + hw, 0); bg.addColorStop(0, '#ec6a6e'); bg.addColorStop(1, RED); g.fillStyle = bg; } bump(0, 0);
+    monoLabel(String(yr), x, y - hgt - 30, 19, CREAM, 'center', p, 0);
+    if (prev) { const xa = prev, gap = yr - prevYr; g.save(); g.globalAlpha = p; g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(xa, y + 90); g.quadraticCurveTo((xa + x) / 2, y + 140, x, y + 90); g.stroke(); g.restore(); monoLabel(String(gap), (xa + x) / 2, y + 132, 20, GOLD, 'center', p, 0); }
     prev = x; var prevYr = yr; // eslint-disable-line no-var
   }
-  monoLabel('farqiga (sano)', x1, y + 170, 18, 'rgba(255,210,63,.7)', 'right', inv(play, 1990, 1992));
+  monoLabel('farqiga (sano)', x1, y + 185, 18, 'rgba(255,210,63,.7)', 'right', inv(play, 1990, 1992));
   // the playhead
-  if (play < 2025.4) { const x = X(play); g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 640); g.lineTo(x, y); g.stroke(); monoLabel(String(Math.floor(play)), x, 620, 22, GOLD); }
+  if (play < 2025.4) { const x = X(play); g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 640); g.lineTo(x, y); g.stroke(); monoLabel(String(Math.floor(play)), x, 625, 22, GOLD, 'center', 1, 0); }
   // how long one lasts: a bracket under 2023
   if (zoom > 0) { const xa = X(2023.4), xb = X(2024.4); g.save(); g.globalAlpha = zoom; g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); g.moveTo(xa, y - 340); g.lineTo(xa, y - 360); g.lineTo(xb, y - 360); g.lineTo(xb, y - 340); g.stroke(); g.restore(); monoLabel('≈ 1 sano', (xa + xb) / 2 - 10, y - 392, 22, GOLD, 'right', zoom); }
 }
@@ -235,53 +278,108 @@ function baseMap(M, opt = {}) {
 const JUB = [[39.6, 5.6], [40.8, 4.7], [42.05, 4.17], [42.35, 3.3], [42.3, 2.4], [42.5, 1.4], [42.6, .6], [42.55, -.2]];
 const SHA = [[42.5, 7.0], [43.55, 5.95], [44.6, 5.2], [45.2, 4.74], [45.5, 3.8], [45.5, 2.78], [45.12, 2.14], [44.4, 1.6], [43.6, 1.0], [42.9, .55]];
 
+// ---------- the tilted map slab (2.5D) ----------
+// The flat map is first drawn on the canvas (ground), copied to an offscreen canvas, then redrawn in perspective as a slab
+// receding upward, with a front edge, a shadow and fog at the far side. proj() maps a ground point (canvas x, y) to the screen.
+function makePlane(M, t, a0, b0, opt = {}) {
+  const u = eio(inv(t, a0, b0)), a = lerp(opt.a0 || .70, opt.a1 || .78, u), A = 1 / a;
+  const ytop = M.y0 + (opt.dy || 10), Hs = (M.y1 - M.y0) * (opt.fs || .74), ybot = ytop + Hs, cxB = (M.x0 + M.x1) / 2, wB = (M.x1 - M.x0), cxT = cxB + lerp(-22, 22, u);
+  const vOf = (sy) => { const r = (ybot - sy) / Hs * a; return (1 - r * A) / (1 + r * (1 - A)); };
+  const proj = (x, y, lift = 0) => { const uu = (x - M.x0) / wB, v = (y - M.y0) / (M.y1 - M.y0), z = A + (1 - A) * v, sc = 1 / z, sy = ybot - Hs * ((1 - v) / z) / a, q = (sy - ytop) / Hs, cx = lerp(cxT, cxB, q); return [cx + (uu - .5) * wB * sc, sy - lift * sc, sc]; };
+  return { a, A, ytop, ybot, Hs, cxB, cxT, wB, vOf, proj, M, thick: 30 };
+}
+function prepGround(q, t) { // draw the flat map at dx = 0, keep a copy for the slab
+  const M = q.M; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = BG; g.fillRect(0, 0, W, H); q.ground(t, M); g.restore();
+  const w = Math.ceil(M.x1 - M.x0), h = Math.ceil(M.y1 - M.y0); if (!q.oc) { q.oc = document.createElement('canvas'); q.oc.width = w; q.oc.height = h; }
+  const x = q.oc.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(c, M.x0, M.y0, w, h, 0, 0, w, h);
+}
+function drawSlab(q, Pl) {
+  const { ytop, ybot, Hs, wB, a, vOf, thick } = Pl, oc = q.oc, mh = oc.height, mw = oc.width;
+  const [lx, ly] = Pl.proj(Pl.M.x0, Pl.M.y1), [rx] = Pl.proj(Pl.M.x1, Pl.M.y1), [tlx] = Pl.proj(Pl.M.x0, Pl.M.y0), [trx] = Pl.proj(Pl.M.x1, Pl.M.y0);
+  groundShadow((lx + rx) / 2 + 20, ybot + thick + 26, (rx - lx) * .55, 34, .65);
+  // the front edge of the slab
+  { const eg = g.createLinearGradient(0, ybot, 0, ybot + thick); eg.addColorStop(0, '#3a4048'); eg.addColorStop(1, '#1b1e23'); g.fillStyle = eg; g.fillRect(lx, ybot, rx - lx, thick); }
+  // the map itself, row by row in perspective
+  const step = 2;
+  for (let sy = ytop; sy < ybot; sy += step) {
+    const v0 = cl(vOf(sy)), v1 = cl(vOf(Math.min(ybot, sy + step))), [x0r] = Pl.proj(Pl.M.x0, Pl.M.y0 + v0 * (Pl.M.y1 - Pl.M.y0)), [x1r] = Pl.proj(Pl.M.x1, Pl.M.y0 + v0 * (Pl.M.y1 - Pl.M.y0));
+    g.drawImage(oc, 0, v0 * mh, mw, Math.max(1, (v1 - v0) * mh + 1), x0r, sy, x1r - x0r, step + .6);
+  }
+  // fog at the far side, a lit front edge, an outline
+  g.save(); g.beginPath(); g.moveTo(tlx, ytop); g.lineTo(trx, ytop); g.lineTo(rx, ybot); g.lineTo(lx, ybot); g.closePath(); g.clip();
+  const fg = g.createLinearGradient(0, ytop, 0, ytop + Hs * .45); fg.addColorStop(0, 'rgba(17,17,17,.45)'); fg.addColorStop(1, 'rgba(17,17,17,0)'); g.fillStyle = fg; g.fillRect(0, ytop, W, Hs); g.restore();
+  g.strokeStyle = 'rgba(236,226,208,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(tlx, ytop); g.lineTo(trx, ytop); g.lineTo(rx, ybot); g.lineTo(lx, ybot); g.closePath(); g.stroke();
+  g.strokeStyle = 'rgba(236,226,208,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(lx, ybot); g.lineTo(rx, ybot); g.stroke();
+}
+// a floating cloud over ground point (lon, lat): its shadow on the slab, rain down to the ground
+function skyCloud(Pl, lon, lat, size, lift, a, t, rain = 0, seed = 0) {
+  const M = Pl.M, [gx, gy, sc] = Pl.proj(M.X(lon), M.Y(lat)), [cx, cy] = Pl.proj(M.X(lon), M.Y(lat), lift), s = size * sc;
+  groundShadow(gx, gy, s * 1.4, s * .4, .22 * a);
+  if (rain > 0) rainFrom(cx - s * 1.1, cx + s * 1.1, cy + s * .5, gy, t, 26, rain * a, seed);
+  cloud(cx, cy, s, a);
+}
+
 // ---------- 4. the Indian Ocean link (Deyr rains) ----------
-function drawIndian(t) {
-  chartGrid();
-  const M = makeMap(36, 60, 14, -6, 40, 1040, 470);
+const MAP_IND = makeMap(36, 60, 14, -6, 40, 1040, 470);
+function indianGround(t, M) {
   const warm = ease(inv(t, wt('s04', 'kululaysaa') - .1, wt('s04', 'hindiya') + .6));
   const rainP = inv(t, wt('s04', 'roob') - .15, wt('s04', 'roob') + .4);
-  baseMap(M, { warm, warmAt: [54, 1], highlands: true, rivers: 2 + 4 * rainP });
-  monoLabel('BADWEYNTA HINDIYA', M.X(55), M.Y(-4.2), 24, CREAM, 'center', inv(t, wt('s04', 'badweynta'), wt('s04', 'badweynta') + .3));
-  monoLabel('BUURAHA ITOOBIYA', M.X(38.5), M.Y(11.6), 18, 'rgba(17,17,17,.7)', 'center', inv(t, T.s04 + .2, T.s04 + .6));
-  monoLabel('SOOMAALIYA', M.X(46.5), M.Y(7.4), 22, INK, 'center', inv(t, wt('s04', 'soomaaliya'), wt('s04', 'soomaaliya') + .3));
-  // the coastline traced in blue as Somalia is named
-  { const p = inv(t, wt('s04', 'soomaaliya'), wt('s04', 'soomaaliya') + .9); if (p > 0) { const pts = COASTLINE.map(([lo, la]) => [M.X(lo), M.Y(la)]); handLine(pts, p, BLUE, false); } }
-  // warm water ripples, then steam, then clouds drifting west, then rain
+  baseMap(M, { warm, warmAt: [54, 1], highlands: true, rivers: 3 + 5 * rainP });
+  const p = inv(t, wt('s04', 'soomaaliya'), wt('s04', 'soomaaliya') + .9); if (p > 0) handLine(COASTLINE.map(([lo, la]) => [M.X(lo), M.Y(la)]), p, BLUE, false);
+}
+function drawIndian(t, q) {
+  chartGrid();
+  const M = MAP_IND, Pl = makePlane(M, t, q.a, q.b); drawSlab(q, Pl);
+  const L = (lo, la, lift = 0) => Pl.proj(M.X(lo), M.Y(la), lift);
+  // steam rising off the warm sea
   const st = inv(t, wt('s04', 'uumi') - .2, wt('s04', 'uumi') + .5);
-  if (st > 0) { g.save(); g.fillStyle = CREAM; for (let i = 0; i < 160; i++) { const life = ((t * .7 + hash(i)) % 1), x = M.X(49 + hash(i + 1) * 10) - life * 90, y = M.Y(-3 + hash(i + 2) * 9) - life * 170; g.globalAlpha = st * (1 - life) * .7; g.beginPath(); g.arc(x, y, 3 + hash(i + 5) * 4, 0, Math.PI * 2); g.fill(); } g.restore(); }
-  const cp = ease(inv(t, wt('s04', 'uumi') + .1, wt('s04', 'roob') + .4));
-  if (cp > 0) for (let i = 0; i < 5; i++) { const x = lerp(M.X(54 + i * 1.2), M.X(41 + i * 1.5), cp), y = M.Y(lerp(1 + i * 1.2, 2.5 + i * 1.5, cp)); cloud(x, y, 34 + i * 6, cl(cp * 2) * .95); }
-  if (rainP > 0) { rainFrom(M.X(39), M.X(46), M.Y(9), M.Y(-1), t, 70, rainP, 3); }
+  if (st > 0) { g.save(); g.fillStyle = '#fff'; for (let i = 0; i < 140; i++) { const life = ((t * .7 + hash(i)) % 1), [x, y, sc] = L(49 + hash(i + 1) * 10 - life * 1.2, -3 + hash(i + 2) * 9, life * 190); g.globalAlpha = st * (1 - life) * .7; g.beginPath(); g.arc(x, y, (3 + hash(i + 5) * 5) * sc, 0, Math.PI * 2); g.fill(); } g.restore(); }
+  // clouds drift west onto the coast and rain
+  const cp = ease(inv(t, wt('s04', 'uumi') + .1, wt('s04', 'roob') + .4)), rainP = inv(t, wt('s04', 'roob') - .15, wt('s04', 'roob') + .4);
+  if (cp > 0) for (let i = 0; i < 4; i++) skyCloud(Pl, lerp(55 + i * 1.3, 41.5 + i * 1.6, cp), lerp(1 + i * 1.8, 2 + i * 1.7, cp), 44 + i * 4, 210 + i * 18, cl(cp * 2), t, rainP, 3 + i);
+  // labels, upright
+  { const [x, y] = L(55, -4.4); monoLabel('BADWEYNTA HINDIYA', x, y, 24, CREAM, 'center', inv(t, wt('s04', 'badweynta'), wt('s04', 'badweynta') + .3)); }
+  const clear = 1 - inv(t, wt('s04', 'uumi') + .2, wt('s04', 'uumi') + .6); // names step aside when the clouds arrive
+  { const [x, y] = L(39.8, 6.8); monoLabel('BUURAHA ITOOBIYA', x, y, 18, INK, 'center', Math.min(clear, inv(t, T.s04 + .2, T.s04 + .6)), 1); }
+  { const [x, y] = L(45.4, 4.6); pinPill('SOOMAALIYA', x, y, 80, INK, CREAM, Math.min(clear, inv(t, wt('s04', 'soomaaliya'), wt('s04', 'soomaaliya') + .35)), 24); }
   // the season strip: Deyr = Okt–Dis
   const dp = inv(t, wt('s04', 'xilliga') - .1, wt('s04', 'xilliga') + .4), MON = ['Jan', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Lul', 'Ogo', 'Seb', 'Okt', 'Nof', 'Dis'];
-  if (dp > 0) { const cw = 84, x0 = W / 2 - cw * 6, y0 = 1350; g.save(); g.globalAlpha = cl(dp * 2);
-    MON.forEach((m, i) => { const on = i >= 9; g.fillStyle = on ? BLUE : 'rgba(236,226,208,.12)'; g.fillRect(x0 + i * cw + 2, y0, cw - 4, 74); g.font = MONO(24); g.fillStyle = on ? '#fff' : 'rgba(236,226,208,.6)'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m, x0 + i * cw + cw / 2, y0 + 38); });
-    g.restore(); pill('DEYR', x0 + cw * 10.5, y0 - 38, BLUE, '#fff', dp, 30); }
+  if (dp > 0) { const cw = 84, x0 = W / 2 - cw * 6, y0 = 1300; g.save(); g.globalAlpha = cl(dp * 2);
+    MON.forEach((m, i) => { const on = i >= 9; g.fillStyle = on ? '#2a62a8' : 'rgba(0,0,0,.4)'; g.fillRect(x0 + i * cw + 2, y0 + 8, cw - 4, 84); g.fillStyle = on ? BLUE : '#2b2f35'; g.fillRect(x0 + i * cw + 2, y0, cw - 4, 84);
+      g.font = MONO(30); g.fillStyle = on ? '#fff' : 'rgba(236,226,208,.75)'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m, x0 + i * cw + cw / 2, y0 + 43); });
+    g.restore(); pill('DEYR', x0 + cw * 10.5, y0 - 46, BLUE, '#fff', dp, 30); }
 }
 // the Somali coast from Raas Caseyr (Guardafui) south to the Kenyan border
 const COASTLINE = [[51.27, 11.8], [51.1, 10.4], [50.8, 9.3], [50.0, 8.1], [49.2, 6.6], [48.3, 5.0], [47.3, 3.7], [46.3, 2.6], [45.3, 1.9], [44.2, 1.1], [43.1, .1], [42.0, -.9], [41.6, -1.6]];
 
 // ---------- 5. Somalia now: south flood, north drought (with the displaced walking) ----------
-function drawSplit(t, mode) {
-  chartGrid();
-  const M = makeMap(38.5, 52, 12.6, -2.2, 60, 1020, 450);
-  const dry = mode === 'dry' ? ease(inv(t, wt('s06', 'deyr') - .1, wt('s06', 'deyr') + .5)) : ease(inv(t, wt('s05', 'waqooyiga') - .1, wt('s05', 'waqooyiga') + .5));
-  const wet = mode === 'dry' ? 0 : ease(inv(t, wt('s05', 'koonfurta') - .1, wt('s05', 'koonfurta') + .5));
-  baseMap(M, { rivers: 3 + 8 * wet, tint: () => {
-    if (mode === 'dry') { g.fillStyle = `rgba(255,210,63,${.8 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); return; }
-    g.fillStyle = `rgba(255,210,63,${.8 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.Y(6) - M.y0);
-    g.fillStyle = `rgba(65,137,221,${.85 * wet})`; g.fillRect(M.x0, M.Y(4.6), M.x1 - M.x0, M.y1 - M.Y(4.6));
-    if (wet > 0) { g.strokeStyle = `rgba(236,226,208,${.35 * wet})`; g.lineWidth = 3; for (let i = 0; i < 12; i++) { const y = M.Y(4.4) + i * 34; g.beginPath(); for (let x = M.x0; x < M.x1; x += 10) g.lineTo(x, y + Math.sin(x * .04 + t * 3 + i) * 5); g.stroke(); } }
+const MAP_SPL = makeMap(38.5, 52, 12.6, -2.2, 60, 1020, 450);
+const splitDry = (t, mode) => (mode === 'dry' ? ease(inv(t, wt('s06', 'deyr') - .1, wt('s06', 'deyr') + .5)) : ease(inv(t, wt('s05', 'waqooyiga') - .1, wt('s05', 'waqooyiga') + .5)));
+const splitWet = (t, mode) => (mode === 'dry' ? 0 : ease(inv(t, wt('s05', 'koonfurta') - .1, wt('s05', 'koonfurta') + .5)));
+function splitGround(t, M, mode) {
+  const dry = splitDry(t, mode), wet = splitWet(t, mode);
+  baseMap(M, { rivers: 4 + 8 * wet, tint: () => {
+    if (mode === 'dry') { g.fillStyle = `rgba(255,210,63,${.85 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.y1 - M.y0); return; }
+    g.fillStyle = `rgba(255,210,63,${.85 * dry})`; g.fillRect(M.x0, M.y0, M.x1 - M.x0, M.Y(6) - M.y0);
+    g.fillStyle = `rgba(65,137,221,${.88 * wet})`; g.fillRect(M.x0, M.Y(4.6), M.x1 - M.x0, M.y1 - M.Y(4.6));
+    if (wet > 0) { g.strokeStyle = `rgba(236,226,208,${.4 * wet})`; g.lineWidth = 4; for (let i = 0; i < 12; i++) { const y = M.Y(4.4) + i * 34; g.beginPath(); for (let x = M.x0; x < M.x1; x += 10) g.lineTo(x, y + Math.sin(x * .04 + t * 3 + i) * 5); g.stroke(); } }
   } });
-  if (mode === 'dry') { sun(M.X(46), M.Y(6), 46, dry, t); pill('DEYR ENGEGAN', M.X(46), M.Y(1.2), GOLD, INK, dry, 30); monoLabel('2025', M.X(46), M.Y(-.4), 24, INK, 'center', dry); return; }
-  sun(M.X(48.6), M.Y(9.4), 40, dry, t); pill('WAQOOYI: ABAAR', M.X(47.5), M.Y(7.2), GOLD, INK, dry, 28);
-  cloud(M.X(42.6), M.Y(3.6), 40, wet); rainFrom(M.X(41.2), M.X(44.2), M.Y(3.4), M.Y(1.2), t, 40, wet, 5);
-  pill('KOONFUR: DAAD', M.X(48.6), M.Y(2.4), BLUE, '#fff', wet, 28);
-  // the displaced, walking with their bundles
-  const wp = inv(t, wt('s05', 'sannadkan') - .1, wt('s05', 'sannadkan') + .4);
-  if (wp > 0) { const kinds = ['woman', 'man', 'jilbaab', 'elder', 'woman'], base = M.y1 - 12;
-    g.save(); g.globalAlpha = cl(wp * 2); kinds.forEach((k, i) => person(lerp(-60, 140, wp) + i * 120 + (t - T.s05) * 60, base, 150 - (i % 2) * 14, k, t + i * .3)); g.restore(); }
+}
+function drawSplit(t, mode, q) {
+  chartGrid();
+  const M = MAP_SPL, Pl = makePlane(M, t, q.a, q.b, { a0: .72, a1: .8 }), dry = splitDry(t, mode), wet = splitWet(t, mode); drawSlab(q, Pl);
+  const L = (lo, la, lift = 0) => Pl.proj(M.X(lo), M.Y(la), lift);
+  if (mode === 'dry') { const [sx, sy] = L(48, 7, 230); sun(sx, sy, 50, dry, t); const [px, py] = L(45.5, 3); pinPill('DEYR 2025: ENGEGAN', px, py, 90, GOLD, INK, dry, 28); }
+  else {
+    { const [sx, sy] = L(49.5, 10.5, 200); sun(sx, sy, 44, dry, t); }
+    { const [px, py] = L(47.2, 7.6); pinPill('WAQOOYI: ABAAR', px, py, 80, GOLD, INK, dry, 28); }
+    skyCloud(Pl, 42.6, 2.6, 52, 210, wet, t, wet, 5);
+    { const [px, py] = L(48.6, 2.6); pinPill('KOONFUR: DAAD', px, py, 80, BLUE, '#fff', wet, 28); }
+  }
+  // the displaced, walking with their bundles, on the floor in front of the slab
+  const wp = mode === 'dry' ? 0 : inv(t, wt('s05', 'sannadkan') - .1, wt('s05', 'sannadkan') + .4);
+  if (wp > 0) { const kinds = ['woman', 'man', 'jilbaab', 'elder', 'woman'], base = Pl.ybot + Pl.thick + 235;
+    g.save(); g.globalAlpha = cl(wp * 2); kinds.forEach((k, i) => person(lerp(-80, 120, wp) + i * 165 + (t - T.s05) * 55, base, 200 - (i % 2) * 16, k, t + i * .3)); g.restore(); }
 }
 
 // ---------- segments ----------
@@ -291,11 +389,11 @@ const SEG = [
   { a: T.s02, b: T.s03, kind: 'pacific', inn: 'slide' },
   { a: T.s03, b: wt('s03', 'magaceeda') - .1, kind: 'timeline', inn: 'slide' },
   { a: wt('s03', 'magaceeda') - .1, b: T.s04, kind: 'photo', shot: SHOT('M4', { tilt: .025, z: [1.0, 1.1] }), inn: 'slide' },
-  { a: T.s04, b: T.s05, kind: 'indian', inn: 'slide' },
+  { a: T.s04, b: T.s05, kind: 'indian', inn: 'slide', M: MAP_IND, ground: indianGround },
   { a: T.s05, b: wt('s05', 'sannadkan') - .1, kind: 'photo', shot: { m: 'M6', full: true, z: [1.0, 1.12] }, inn: 'slide' },
-  { a: wt('s05', 'sannadkan') - .1, b: T.s06, kind: 'split', inn: 'slide' },
+  { a: wt('s05', 'sannadkan') - .1, b: T.s06, kind: 'split', inn: 'slide', M: MAP_SPL, ground: (t, M) => splitGround(t, M, 'now') },
   { a: T.s06, b: wt('s06', 'deyr') - .1, kind: 'lanina', inn: 'slide' },
-  { a: wt('s06', 'deyr') - .1, b: tLoop, kind: 'dry', inn: 'slide' },
+  { a: wt('s06', 'deyr') - .1, b: tLoop, kind: 'dry', inn: 'slide', M: MAP_SPL, ground: (t, M) => splitGround(t, M, 'dry') },
   { a: tLoop, b: DUR + .01, kind: 'globeLoop', inn: 'slide' },
 ];
 SEG.forEach((s) => { if (s.shot) { s.shot.a = s.a; s.shot.b = s.b; } });
@@ -306,16 +404,17 @@ function drawSeg(s, t, dx) {
   else if (s.kind === 'pacific') { drawPacific(t, pacificState(t, 'nino')); proofInset(t); }
   else if (s.kind === 'lanina') drawPacific(t, pacificState(t, 'lanina'));
   else if (s.kind === 'timeline') drawTimeline(t);
-  else if (s.kind === 'indian') drawIndian(t);
-  else if (s.kind === 'split') drawSplit(t, 'now');
-  else if (s.kind === 'dry') drawSplit(t, 'dry');
+  else if (s.kind === 'indian') drawIndian(t, s);
+  else if (s.kind === 'split') drawSplit(t, 'now', s);
+  else if (s.kind === 'dry') drawSplit(t, 'dry', s);
   else if (s.kind === 'photo') { g.restore(); drawShot(s.shot, t, dx); return; }
   g.restore();
 }
 window.render = function (t) {
-  g.fillStyle = BG; g.fillRect(0, 0, W, H);
   let i = SEG.findIndex((s) => t >= s.a && t < s.b); if (i < 0) i = SEG.length - 1;
   const s = SEG[i], prev = SEG[i - 1], lt = t - s.a;
+  for (const q of (s.inn === 'slide' && prev && lt < SLIDE) ? [prev, s] : [s]) if (q.ground) prepGround(q, t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = BG; g.fillRect(0, 0, W, H);
   if (s.inn === 'slide' && prev && lt < SLIDE) { const e = eio(lt / SLIDE); drawSeg(prev, t, -W * e); drawSeg(s, t, W * (1 - e)); }
   else drawSeg(s, t, 0);
   note(t); numbers(t); labels(t); captions(t); brand();

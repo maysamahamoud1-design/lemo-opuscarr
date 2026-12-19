@@ -22,6 +22,8 @@ Default size: 1080×1920, 24 fps, 30–35 s. Style frame: `styleframe.jpg` (a re
 
 - Historic maps, old engravings and photographs, satellite images, the owner's own video clips. When the owner asks Claude to find them ("get them yourself"), use real public-domain or openly licensed sources (NASA, NOAA climate.gov, Wikimedia Commons public-domain files, the Perry-Castañeda map library at UT Austin), list each in `sources/SOURCES.md` and name it on screen. Wikimedia only serves standard thumbnail widths (e.g. 960, 1280) to this connection. **Never invent or generate archive images**; if a beat has no image, ask for one, or use a real open source with its licence (e.g. Sentinel-2 cloudless by EOX, CC BY 4.0; NASA imagery; public-domain maps) and name it.
 - **The owner's preferred mix (from Waayo #08):** photo-only films felt bland and too academic. Build **mostly animated scenes** in the same colours (a 2D globe, flat maps from Natural Earth, cross-sections, a timeline chart, faceless flat figures in Somali dress), and keep **one to three real images as "proof" moments** (a data map, a historic engraving, a satellite photo), each with its source label. Voice, field-notes captions, labels and number boxes stay the same. Reference build: `films/waayo08-mix/anim.js`.
+- **Depth (2.5D, the owner's choice after Waayo #08):** flat drawings felt flat. Maps are **tilted slabs** (drawn flat, then redrawn in perspective, with a front edge, fog at the far side and a soft shadow on the ground); a cross-section is a **cut-away block** with a sea surface on top; the globe is shaded (light from the upper left, a thin blue atmosphere rim, a shadow beneath); clouds are white with a dark outline and a blue-grey underside, **float above the ground and cast a shadow** (never cream clouds on cream land); place names stand up on pins or sit upright, never squashed into the map. No 3D engine and no glow. Reference: `films/waayo08-mix/anim.js` (`makePlane`, `drawSlab`, `skyCloud`, `pinPill`).
+- **Text size floor:** scene labels at least 26 px (mono, with a dark halo on dark ground), pills at least 35 px, label stack 72 / 52 / 36 px, figures about 200 px tall. Names step aside (fade) when clouds or rain pass over them.
 - Every image fills the screen, or lies **slightly tilted (±1.5–3°) like a photo or document on a desk**: a thin cream paper border and a soft shadow, over a dark background `#111111`.
 - **Ken Burns on every image**: a slow push-in (≈ 6–10 % over the shot) or a gentle pan; never static. Video clips play with a very slow push-in too.
 
@@ -53,7 +55,7 @@ A label block changes only when the subject changes; line 3 changes with every i
 ## 6. Personal signature
 
 - **Spoon clink in a glass at 0.0 s.**
-- **The owner's handwritten notes**: photos of their handwriting (cut out, or on their paper), stuck onto images at key moments with a strip of tape, a small rotation and a shadow, popping in with an overshoot. Use only their uploads; a typed stand-in (Caveat) is for drafts and style frames only, and must be swapped before delivery.
+- **The owner's handwritten notes**: photos of their handwriting (cut out, or on their paper), stuck onto images at key moments with a strip of tape, a small rotation and a shadow, popping in with an overshoot. Use only their uploads; a typed stand-in (Kalam Bold) is for drafts and style frames only, and must be swapped before delivery.
 - **"WAAYO #NN"** in a small blue box at the top-right; a tiny **FAHAAN** watermark with the icon under it.
 
 ## 7. Editing
