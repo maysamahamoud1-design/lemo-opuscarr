@@ -1,1 +1,1 @@
-window.HAVE = {"M2": false, "M3": false, "M4": false, "M5": false, "M6": false, "M7": false, "M1": 0};
+window.HAVE = {"M2": true, "M3": true, "M4": true, "M5": true, "M6": true, "M7": false, "M1": 0};

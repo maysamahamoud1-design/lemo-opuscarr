@@ -20,7 +20,7 @@ Default size: 1080×1920, 24 fps, 30–35 s. Style frame: `styleframe.jpg` (a re
 
 ## 1. Media (real, uploaded by the owner)
 
-- Historic maps, old engravings and photographs, satellite images, the owner's own video clips. **Never invent or generate archive images**; if a beat has no image, ask for one, or use a real open source with its licence (e.g. Sentinel-2 cloudless by EOX, CC BY 4.0; NASA imagery; public-domain maps) and name it.
+- Historic maps, old engravings and photographs, satellite images, the owner's own video clips. When the owner asks Claude to find them ("get them yourself"), use real public-domain or openly licensed sources (NASA, NOAA climate.gov, Wikimedia Commons public-domain files, the Perry-Castañeda map library at UT Austin), list each in `sources/SOURCES.md` and name it on screen. Wikimedia only serves standard thumbnail widths (e.g. 960, 1280) to this connection. **Never invent or generate archive images**; if a beat has no image, ask for one, or use a real open source with its licence (e.g. Sentinel-2 cloudless by EOX, CC BY 4.0; NASA imagery; public-domain maps) and name it.
 - Every image fills the screen, or lies **slightly tilted (±1.5–3°) like a photo or document on a desk**: a thin cream paper border and a soft shadow, over a dark background `#111111`.
 - **Ken Burns on every image**: a slow push-in (≈ 6–10 % over the shot) or a gentle pan; never static. Video clips play with a very slow push-in too.
 
@@ -40,9 +40,14 @@ When the voice names a place, draw on the image **as if by hand**: a wobbly mark
 
 A label block changes only when the subject changes; line 3 changes with every image. **Big numbers or years** get their own Somali-blue box with large white Montserrat 900 numerals (≈ 100 px), a small blue sub-label under it, slammed in with a slight overshoot and a thud.
 
-## 5. Captions
+## 5. Captions — "field notes" (the owner's choice: eye-catching, unique, academic)
 
-Word-by-word Somali captions in the lower third (baseline ≈ 1740 px of 1920, keeping ≥ 150 px clear above the bottom edge for the Shorts buttons): Montserrat 900 ≈ 84 px (auto-fit to 960 px), white with a thick dark outline; the last 2–3 spoken words shown, **the current word gold `#FFD23F`** with a small pop. Word times come from the voice. Deliver `subtitles_so.srt`.
+- The spoken **phrase** (up to 4 words, breaking after punctuation) on a **cream index card** (`#F4EFE2`) with a soft shadow, a slight tilt, a Somali-blue margin bar on the left, a faint red margin rule and a tiny **"§N"** scene number in DM Mono, like a textbook or field notebook. Centre at ≈ 1700 px of 1920 (keep ≥ 150 px clear at the bottom).
+- Words in **Playfair Display 800**, ≈ 88 px, auto-fitted to 860 px: words still to come in 32 % ink, words said in black ink.
+- **The word being spoken gets a gold `#FFD23F` highlighter stroke**, swept on left→right in 0.14 s (a slightly uneven marker shape). Only the current word.
+- **Key terms** (El Niño, La Niña, Deyr, place names, numbers, milyan, daad, abaar…) set in **blue small caps** (`#1D4F9C`, tracked) with a **hand-drawn underline** drawn on as they are said: a glossary term.
+- The card slides up 40 px and settles as a phrase starts; fades out 0.1 s before the next. Word times come from the voice. Deliver `subtitles_so.srt`.
+- Not white sans with an outline (the owner didn't like it).
 
 ## 6. Personal signature
 
@@ -66,4 +71,4 @@ A soft whoosh on each new image; a paper rustle when a document or map appears o
 - Long Somali words overflow captions: auto-fit to the width.
 - Marks must sit on the real place: convert lon/lat to image pixels for georeferenced images (Mercator for web tiles), or pin by eye on old maps and check a still.
 - Too many labels at once: never more than the stack + one number box + one note.
-- `window.READY` must be set to `true`, not a promise.
+- `window.READY` must be set to `true`, not a promise; the renderer also stops on any 404, so only request media that exist (`media/have.js` from `tools/media.py`).

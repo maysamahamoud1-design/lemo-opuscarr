@@ -1,6 +1,6 @@
 # Waayo #08 · El Niño — Archive Documentary version
 
-The owner's own shot list (six scenes, media M1–M7 in their order); voice and timing shared with films/waayo-elnino (Muuse +22 %, 33.1 s).
+The owner's own shot list (six scenes, media M1–M7 in their order); voice and timing shared with films/waayo-elnino (Salma (ElevenLabs), 35.3 s).
 
 | t | Scene | Media | Marks / boxes | Labels | Sound |
 |---|---|---|---|---|---|

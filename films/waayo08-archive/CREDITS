@@ -1,7 +1,8 @@
 Waayo #08 · El Niño (Fahaan — Somali Archive Documentary) — Fahaan channel. The film and its script belong to the channel owner.
 
-Media: supplied by the channel owner (M1 their own clip; M2 and M6 NASA; M3 NOAA; M4 Wikimedia Commons; M5 historic map; M7 their handwriting). Each source is named on screen.
-Voice: Microsoft Azure AI Speech, neural voice so-SO-MuuseNeural, the channel owner's own Azure Speech resource.
+Media (sourced at the owner's request; details and licences in sources/SOURCES.md): NASA Apollo 17 'Blue Marble' (public domain); NOAA Climate.gov November 2023 Pacific SST map (public domain); Juan & Ulloa 1748 balsa raft engraving via Wikimedia Commons (public domain); Brookes 1808 map of Africa, Perry-Castañeda Library, UT Austin (public domain); NASA Earth Observatory Landsat 8 image of Beledweyne, 15 Nov 2023 (public domain). Each source is named on screen. The handwritten note is a typed stand-in.
+Fonts also: Caveat and DM Mono (SIL OFL 1.1).
+Voice: ElevenLabs, voice "Salma - Calm" (Somali), model eleven_v3, through the channel owner's own ElevenLabs account; sped up 1.25x.
 Fonts: Montserrat, Playfair Display, SIL Open Font License 1.1 — fonts/*-OFL.txt.
 Sound effects: synthesised in code from filtered noise (spoon clink, swipes, paper, thuds, rain, waves, wind). No samples, no music, no instruments.
 Code: adapted from the Lemo-Opuscar library (core/ render and audio tools), MIT licence.
