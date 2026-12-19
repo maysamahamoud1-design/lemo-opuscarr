@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Narrator voice tests</title>
-<meta name="claude:search" content="A listening page with four short text-to-speech voice samples, each reading the same line about a slow, wide river. A person plays each sample and compares the voices to choose a narrator. Calm river-blue page with large play controls, like a casting sheet for voice-over.">
+<meta name="claude:search" content="A listening page with short text-to-speech voice samples, each reading the same line about a slow, wide river. A person plays each sample and compares the voices to choose a narrator. Calm river-blue page with large play controls, like a casting sheet for voice-over.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e6f0ef,#0e2326);--card:light-dark(#fff,#16333a);--ink:light-dark(#10282b,#e8f2f1);--mut:light-dark(#4b6466,#a9c2c2);--acc:light-dark(#c2622d,#f0965f)}
@@ -16,12 +16,16 @@ h2{font-size:18px;margin:0}
 code{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
 p{margin:4px 0 12px;color:var(--mut)}
 audio{width:100%;height:44px}
+.grp{font:600 22px/1.2 Fraunces,Georgia,serif;margin:28px 0 12px}
 .tag{color:var(--acc);font-weight:600}
 </style></head><body><main>
-<h1>Four narrator voices</h1>
+<h1>Narrator voices</h1>
 <p class="line">“In a little town called Kuala Selangor, there is a slow, wide river.”</p>
+<h2 class="grp">ElevenLabs · real narrators</h2>
+<div id="el"></div>
+<h2 class="grp">Azure</h2>
 <div id="list"></div>
-<p>Each voice plays at its normal speed and pitch, so you can compare them fairly.</p>
+<p>Azure voices play at normal speed and pitch. ElevenLabs voices are slightly slowed (0.92) with steadier delivery.</p>
 </main>
 <script>{
 const v=[
@@ -29,5 +33,11 @@ const v=[
 ["Dana","US · HD","soothing, warm, gentle","en-US-Dana:DragonHDOmniLatestNeural","test_en-US-Dana_HD.mp3"],
 ["Cora","US · Neural","soft, warm, measured","en-US-CoraNeural","test_en-US-Cora.mp3"],
 ["Ada","British · HD","calm, articulate, clear","en-GB-Ada:DragonHDLatestNeural","test_en-GB-Ada_HD.mp3"]];
-document.getElementById('list').innerHTML=v.map(([n,k,t,id,f])=>`<section><h2>${n} <span class="tag">${k}</span></h2><p>${t} · <code>${id}</code></p><audio controls preload="metadata" src="${f}"></audio></section>`).join('');
+const r=a=>a.map(([n,k,t,id,f])=>`<section><h2>${n} <span class="tag">${k}</span></h2><p>${t} · <code>${id}</code></p><audio controls preload="metadata" src="${f}"></audio></section>`).join('');
+document.getElementById('list').innerHTML=r(v);
+document.getElementById('el').innerHTML=r([
+["Jane","British · 50s","professional audiobook reader, nice tone and cadence","RILOU7YmBhvwJGDGjNmP","el_Jane.mp3"],
+["Beatrice","British · mature","warm, rich tone, calm and steady pace","kkPJzQOWz2Oz9cUaEaQd","el_Beatrice.mp3"],
+["Maria Moody","American · 80s","grandmotherly storykeeper, patient pauses","wGcFBfKz5yUQqhqr0mVy","el_MariaMoody.mp3"],
+["Michelle C","British · older","warm, clear, calm and trustworthy","kjru4e3T9JvEN2MRfe3n","el_MichelleC.mp3"]]);
 }</script></body></html>
