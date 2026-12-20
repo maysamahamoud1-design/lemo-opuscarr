@@ -1,0 +1,383 @@
+{
+ "s03": {
+  "best": "s03_0.0_3.wav",
+  "score": 0.086,
+  "cer": 0.086,
+  "c_heard": "2/2",
+  "heard": "fay raskii sunahawada ayuu ku sii jira labasaacaduud waa jadiicada",
+  "all": [
+   [
+    0.086,
+    "s03_0.0_3.wav"
+   ],
+   [
+    0.103,
+    "s03_0.0_4.wav"
+   ],
+   [
+    0.155,
+    "s03_0.0_2.wav"
+   ],
+   [
+    0.414,
+    "s03_0.0_1.wav"
+   ]
+  ]
+ },
+ "s04": {
+  "best": "s04_0.5_2.wav",
+  "score": 0.14,
+  "cer": 0.14,
+  "c_heard": "2/2",
+  "heard": "jadiicadu waa fayraskufaa fanaafta kufaca iyo hindesada",
+  "all": [
+   [
+    0.14,
+    "s04_0.5_2.wav"
+   ],
+   [
+    0.24,
+    "s04_0.0_3.wav"
+   ],
+   [
+    0.26,
+    "s04_0.0_5.wav"
+   ],
+   [
+    0.44,
+    "s04_0.0_1.wav"
+   ],
+   [
+    0.46,
+    "s04_0.0_2.wav"
+   ],
+   [
+    0.52,
+    "s04_0.0_6.wav"
+   ],
+   [
+    0.555,
+    "s04_0.0_4.wav"
+   ],
+   [
+    0.56,
+    "s04_0.5_1.wav"
+   ]
+  ]
+ },
+ "s06": {
+  "best": "s06_0.0_4.wav",
+  "score": 0.148,
+  "cer": 0.148,
+  "c_heard": "2/2",
+  "heard": "tuban ilaa laba iyo tuban mcl mod ka dib kando duray tufac iyo indo cas",
+  "all": [
+   [
+    0.148,
+    "s06_0.0_4.wav"
+   ],
+   [
+    0.18,
+    "s06_0.0_3.wav"
+   ],
+   [
+    0.272,
+    "s06_0.0_1.wav"
+   ],
+   [
+    0.354,
+    "s06_0.5_1.wav"
+   ],
+   [
+    0.361,
+    "s06_0.5_2.wav"
+   ],
+   [
+    0.41,
+    "s06_0.0_6.wav"
+   ],
+   [
+    0.567,
+    "s06_0.0_2.wav"
+   ],
+   [
+    0.583,
+    "s06_0.0_5.wav"
+   ]
+  ]
+ },
+ "s10": {
+  "best": "s10_0.0_1.wav",
+  "score": 0.121,
+  "cer": 0.121,
+  "c_heard": "1/1",
+  "heard": "jadii cadu waxay keeni kartaa uu fuareen shuban barar masqaxka iyo indo la'aan",
+  "all": [
+   [
+    0.121,
+    "s10_0.0_1.wav"
+   ],
+   [
+    0.136,
+    "s10_0.0_2.wav"
+   ],
+   [
+    0.152,
+    "s10_0.0_4.wav"
+   ],
+   [
+    0.167,
+    "s10_0.0_3.wav"
+   ]
+  ]
+ },
+ "s11": {
+  "best": "s11_0.0_3.wav",
+  "score": 0.016,
+  "cer": 0.016,
+  "c_heard": "1/1",
+  "heard": "oo waxaa intaas ka sii daran waxay tirtirtaa xusuusta habdiska difaaca",
+  "all": [
+   [
+    0.016,
+    "s11_0.0_3.wav"
+   ],
+   [
+    0.049,
+    "s11_0.0_1.wav"
+   ],
+   [
+    0.066,
+    "s11_0.0_2.wav"
+   ],
+   [
+    0.066,
+    "s11_0.0_4.wav"
+   ]
+  ]
+ },
+ "s12": {
+  "best": "s12_0.0_4.wav",
+  "score": 0.132,
+  "cer": 0.082,
+  "c_heard": "2/3",
+  "heard": "carruurtaa jadiicada qaaday waxay luumiyeen kow iyo toban ilaa saddex iyo toodoo baatan boqolkiiba unugadii difaaa",
+  "all": [
+   [
+    0.132,
+    "s12_0.0_4.wav"
+   ],
+   [
+    0.276,
+    "s12_0.0_2.wav"
+   ],
+   [
+    0.316,
+    "s12_0.0_3.wav"
+   ],
+   [
+    0.531,
+    "s12_0.0_1.wav"
+   ]
+  ]
+ },
+ "s14": {
+  "best": "s14_0.0_1.wav",
+  "score": 0.092,
+  "cer": 0.092,
+  "c_heard": "2/2",
+  "heard": "somaaliya jadiicada ufwareenka iyo shubanka ayaa wada sababo ku dawaad satex iyo afartan boqolkiiba dimashada carruurta",
+  "all": [
+   [
+    0.092,
+    "s14_0.0_1.wav"
+   ],
+   [
+    0.101,
+    "s14_0.0_3.wav"
+   ],
+   [
+    0.138,
+    "s14_0.0_2.wav"
+   ],
+   [
+    0.266,
+    "s14_0.0_4.wav"
+   ]
+  ]
+ },
+ "s15": {
+  "best": "s15_0.0_5.wav",
+  "score": 0.123,
+  "cer": 0.123,
+  "c_heard": "1/1",
+  "heard": "kismaayo kaliya qiyaastii lex boqol iyo saddeetan qof ayaa jaadiicu u dinday",
+  "all": [
+   [
+    0.123,
+    "s15_0.0_5.wav"
+   ],
+   [
+    0.169,
+    "s15_0.0_1.wav"
+   ],
+   [
+    0.4,
+    "s15_0.0_3.wav"
+   ],
+   [
+    0.488,
+    "s15_0.0_4.wav"
+   ],
+   [
+    0.565,
+    "s15_0.0_6.wav"
+   ],
+   [
+    0.596,
+    "s15_0.0_2.wav"
+   ]
+  ]
+ },
+ "s16": {
+  "best": "s16_0.0_2.wav",
+  "score": 0.11,
+  "cer": 0.035,
+  "c_heard": "1/2",
+  "heard": "minisooda maraykanka tallaalka a ruurta soomaalida wuxuu ka dhacay laba iyo saqaashan boqolkiiba ilaa laba iyo afartan boqolkiiba",
+  "all": [
+   [
+    0.11,
+    "s16_0.0_2.wav"
+   ],
+   [
+    0.136,
+    "s16_0.0_1.wav"
+   ],
+   [
+    0.408,
+    "s16_0.0_3.wav"
+   ],
+   [
+    0.417,
+    "s16_0.0_4.wav"
+   ]
+  ]
+ },
+ "s17": {
+  "best": "s17_0.0_6.wav",
+  "score": 0.186,
+  "cer": 0.186,
+  "c_heard": "3/3",
+  "heard": "yuukigana ilmo ayaa jadiicu ugu dintay liverpool dalkuna wuxuu limiyay magaca dal jadiicu ka soora",
+  "all": [
+   [
+    0.186,
+    "s17_0.0_6.wav"
+   ],
+   [
+    0.209,
+    "s17_0.0_1.wav"
+   ],
+   [
+    0.224,
+    "s17_0.0_4.wav"
+   ],
+   [
+    0.259,
+    "s17_0.0_5.wav"
+   ],
+   [
+    0.267,
+    "s17_0.5_1.wav"
+   ],
+   [
+    0.271,
+    "s17_0.5_2.wav"
+   ],
+   [
+    0.294,
+    "s17_0.0_2.wav"
+   ],
+   [
+    0.383,
+    "s17_0.0_3.wav"
+   ]
+  ]
+ },
+ "s19": {
+  "best": "s19_0.0_4.wav",
+  "score": 0.057,
+  "cer": 0.057,
+  "c_heard": "1/1",
+  "heard": "darasaddaas waxay ku sulaysnayd laba iyo toban caruur ah oo keliya waa la buriyey",
+  "all": [
+   [
+    0.057,
+    "s19_0.0_4.wav"
+   ],
+   [
+    0.071,
+    "s19_0.0_2.wav"
+   ],
+   [
+    0.086,
+    "s19_0.0_3.wav"
+   ],
+   [
+    0.1,
+    "s19_0.0_1.wav"
+   ]
+  ]
+ },
+ "s20": {
+  "best": "s20_0.0_2.wav",
+  "score": 0.115,
+  "cer": 0.115,
+  "c_heard": "1/1",
+  "heard": "daraasad din marka oo 6 b0ol iyo konton iyo toddobo kun oo carruur ah wax xiriir ah ma jiro",
+  "all": [
+   [
+    0.115,
+    "s20_0.0_2.wav"
+   ],
+   [
+    0.167,
+    "s20_0.0_3.wav"
+   ],
+   [
+    0.295,
+    "s20_0.0_4.wav"
+   ],
+   [
+    0.346,
+    "s20_0.0_1.wav"
+   ]
+  ]
+ },
+ "s21": {
+  "best": "s21_0.0_1.wav",
+  "score": 0.088,
+  "cer": 0.088,
+  "c_heard": "1/1",
+  "heard": "jadiicadu waxay soo bandaqtaa meel kasta oo tallaalka maqan yahay",
+  "all": [
+   [
+    0.088,
+    "s21_0.0_1.wav"
+   ],
+   [
+    0.088,
+    "s21_0.0_3.wav"
+   ],
+   [
+    0.105,
+    "s21_0.0_2.wav"
+   ],
+   [
+    0.14,
+    "s21_0.0_4.wav"
+   ]
+  ]
+ }
+}

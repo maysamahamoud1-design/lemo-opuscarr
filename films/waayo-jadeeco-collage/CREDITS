@@ -1,0 +1,6 @@
+Waayo #06 · Jadeeco (Fahaan collage). The film and its script belong to the channel owner.
+Voice: ElevenLabs "Salma" (eleven_v3), atempo 1.25. C words voiced as ʿayn (ع) via Arabic-script spelling, takes picked by MMS Somali ASR (tools/cfix.py; s15 uses the spelling جَادِيعُو); captions by forced alignment (tools/align.py).
+Maps: Sentinel-2 cloudless by EOX (s2maps.eu), CC BY 4.0, contains modified Copernicus Sentinel data.
+Photos (Wikimedia Commons, public domain): Measles virus, microscopy CDC, colorisation NIAID; Measles rash, CDC PHIL 4497 (cropped to the upper back).
+Facts: CDC, NHS, WHO (2024: ~11 million cases, ~95,000 deaths); WHO/UNICEF Somalia (~43 % of child deaths with pneumonia and diarrhoea); Lau et al., MSF/Epicentre, PLOS Global Public Health 2025 (~680 measles deaths, Kismayo); Minnesota Department of Health (92 % in 2004 → 42 % by 2017); UKHSA / WHO 2026 (elimination status lost; a child died in Liverpool, 2025); Mina et al., Science 2019; The Lancet 1998 paper, retracted 2010; Hviid et al., Annals of Internal Medicine 2019.
+Sound: effects synthesised in code (cough, sneeze, clock ticks, pops, paper, tears, thumps, one ding, swipes). No music.
