@@ -1,0 +1,106 @@
+{
+ "s03": {
+  "best": "s03_0.0_4.wav",
+  "score": 0.094,
+  "cer": 0.094,
+  "c_heard": "1/1",
+  "heard": "waa geedka beeyada marka jara dasiyar loo jaro diicaan ayaa ka soo baxa oo engaga taasi waa beeyada",
+  "all": [
+   [
+    0.094,
+    "s03_0.0_4.wav"
+   ],
+   [
+    0.129,
+    "s03_0.0_1.wav"
+   ],
+   [
+    0.2,
+    "s03_0.5_2.wav"
+   ],
+   [
+    0.294,
+    "s03_0.0_3.wav"
+   ],
+   [
+    0.306,
+    "s03_0.0_2.wav"
+   ],
+   [
+    0.341,
+    "s03_0.5_1.wav"
+   ]
+  ]
+ },
+ "s05": {
+  "best": "nooc spelled nooع, seed 2 stab 0",
+  "cer": 0.05,
+  "c_heard": "1/2 (final c of nooc not detected in any take; owner to check)"
+ },
+ "s06": {
+  "best": "s06_0.5_2.wav",
+  "score": 0.066,
+  "cer": 0.066,
+  "c_heard": "1/1",
+  "heard": "kumanaan sanno ayaa laga ganaacsanayay masaaridii hore waxay beeyo ka keeni jireen dulka bunt oo taariiki hannu badan ay rumaysana yihiin inuu ahaa geeska afriika",
+  "all": [
+   [
+    0.066,
+    "s06_0.5_2.wav"
+   ],
+   [
+    0.102,
+    "s06_0.0_4.wav"
+   ],
+   [
+    0.161,
+    "s06_0.0_1.wav"
+   ],
+   [
+    0.252,
+    "s06_0.5_1.wav"
+   ],
+   [
+    0.34,
+    "s06_0.0_2.wav"
+   ],
+   [
+    0.442,
+    "s06_0.0_3.wav"
+   ]
+  ]
+ },
+ "s07": {
+  "best": "s07_0.5_2.wav",
+  "score": 0.053,
+  "cer": 0.053,
+  "c_heard": "2/2",
+  "heard": "maanta waxaa loo isticmaala uunsiga cadarka iyo daawooyinka baqameed adduunka oodan",
+  "all": [
+   [
+    0.053,
+    "s07_0.5_2.wav"
+   ],
+   [
+    0.079,
+    "s07_0.0_3.wav"
+   ],
+   [
+    0.079,
+    "s07_0.5_1.wav"
+   ],
+   [
+    0.105,
+    "s07_0.0_4.wav"
+   ],
+   [
+    0.132,
+    "s07_0.0_2.wav"
+   ],
+   [
+    0.193,
+    "s07_0.0_1.wav"
+   ]
+  ]
+ }
+}
