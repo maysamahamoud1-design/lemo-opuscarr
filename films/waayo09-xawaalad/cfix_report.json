@@ -1,0 +1,167 @@
+{
+ "s04": {
+  "best": "s04_0.0_2.wav",
+  "score": 0.057,
+  "cer": 0.057,
+  "c_heard": "1/1",
+  "heard": "lacagtaasi waxay ka badan taxay dammaan gargaar ka shisheeya",
+  "all": [
+   [
+    0.057,
+    "s04_0.0_2.wav"
+   ],
+   [
+    0.075,
+    "s04_0.0_4.wav"
+   ],
+   [
+    0.075,
+    "s04_0.5_1.wav"
+   ],
+   [
+    0.075,
+    "s04_0.5_2.wav"
+   ],
+   [
+    0.113,
+    "s04_0.0_1.wav"
+   ],
+   [
+    0.17,
+    "s04_0.0_3.wav"
+   ]
+  ]
+ },
+ "s06": {
+  "best": "s06_0.5_2.wav",
+  "score": 0.035,
+  "cer": 0.035,
+  "c_heard": "1/1",
+  "heard": "waxay bixsaa cuntada kharashka duhsiga iyo xaaladaha degdegga ah",
+  "all": [
+   [
+    0.035,
+    "s06_0.5_2.wav"
+   ],
+   [
+    0.105,
+    "s06_0.0_2.wav"
+   ],
+   [
+    0.238,
+    "s06_0.5_1.wav"
+   ],
+   [
+    0.29,
+    "s06_0.0_4.wav"
+   ],
+   [
+    0.308,
+    "s06_0.0_3.wav"
+   ],
+   [
+    0.325,
+    "s06_0.0_1.wav"
+   ]
+  ]
+ },
+ "s08": {
+  "best": "s08_0.0_1.wav",
+  "score": 0.073,
+  "cer": 0.073,
+  "c_heard": "1/1",
+  "heard": "xitaa xiliyadii daqaalka lacagtuu way gudubtay",
+  "all": [
+   [
+    0.073,
+    "s08_0.0_1.wav"
+   ],
+   [
+    0.073,
+    "s08_0.0_4.wav"
+   ],
+   [
+    0.098,
+    "s08_0.0_2.wav"
+   ],
+   [
+    0.098,
+    "s08_0.0_3.wav"
+   ],
+   [
+    0.268,
+    "s08_0.5_2.wav"
+   ],
+   [
+    0.317,
+    "s08_0.5_1.wav"
+   ]
+  ]
+ },
+ "s09": {
+  "best": "s09_0.0_1.wav",
+  "score": 0.034,
+  "cer": 0.034,
+  "c_heard": "2/2",
+  "heard": "lagabilaa bow sannadkan maraykanku wuxuu can shuur halba kolkiiba ah saaray qaarka mid ah lacagaha la diro",
+  "all": [
+   [
+    0.034,
+    "s09_0.0_1.wav"
+   ],
+   [
+    0.034,
+    "s09_0.5_2.wav"
+   ],
+   [
+    0.045,
+    "s09_0.0_3.wav"
+   ],
+   [
+    0.09,
+    "s09_0.0_2.wav"
+   ],
+   [
+    0.09,
+    "s09_0.0_4.wav"
+   ],
+   [
+    0.416,
+    "s09_0.5_1.wav"
+   ]
+  ]
+ },
+ "s10": {
+  "best": "s10_0.0_2.wav",
+  "score": 0.048,
+  "cer": 0.048,
+  "c_heard": "1/1",
+  "heard": "hadaba marka xiqta ee aad hooyo lacag u dirto ogow",
+  "all": [
+   [
+    0.048,
+    "s10_0.0_2.wav"
+   ],
+   [
+    0.071,
+    "s10_0.0_4.wav"
+   ],
+   [
+    0.071,
+    "s10_0.5_2.wav"
+   ],
+   [
+    0.095,
+    "s10_0.5_1.wav"
+   ],
+   [
+    0.119,
+    "s10_0.0_1.wav"
+   ],
+   [
+    0.167,
+    "s10_0.0_3.wav"
+   ]
+  ]
+ }
+}
