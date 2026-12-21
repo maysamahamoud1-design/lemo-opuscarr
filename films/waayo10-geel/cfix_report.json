@@ -1,0 +1,226 @@
+{
+ "s01": {
+  "best": "s01_0.0_2.wav",
+  "score": 0.017,
+  "cer": 0.017,
+  "c_heard": "1/1",
+  "heard": "reer guuraagu waxay ku noolaan karaan bildan caanaha geela oo keliya",
+  "all": [
+   [
+    0.017,
+    "s01_0.0_2.wav"
+   ],
+   [
+    0.017,
+    "s01_0.5_1.wav"
+   ],
+   [
+    0.085,
+    "s01_0.0_3.wav"
+   ],
+   [
+    0.186,
+    "s01_0.0_1.wav"
+   ]
+  ]
+ },
+ "s02": {
+  "best": "s02_0.0_5.wav",
+  "score": 0.095,
+  "cer": 0.095,
+  "c_heard": "3/3",
+  "heard": "geelu wuxuu caanu ka saameeyaa contu liidadah sika fiican xoolo kasta oo kale",
+  "all": [
+   [
+    0.095,
+    "s02_0.0_5.wav"
+   ],
+   [
+    0.175,
+    "s02_0.0_3.wav"
+   ],
+   [
+    0.175,
+    "s02_0.0_6.wav"
+   ],
+   [
+    0.288,
+    "s02_0.0_4.wav"
+   ],
+   [
+    0.415,
+    "s02_0.0_7.wav"
+   ],
+   [
+    0.476,
+    "s02_0.0_2.wav"
+   ],
+   [
+    0.479,
+    "s02_0.5_2.wav"
+   ],
+   [
+    0.494,
+    "s02_0.5_1.wav"
+   ],
+   [
+    0.574,
+    "s02_0.0_1.wav"
+   ],
+   [
+    0.606,
+    "s02_0.0_8.wav"
+   ]
+  ]
+ },
+ "s03": {
+  "best": "s03_0.0_1.wav",
+  "score": 0.033,
+  "cer": 0.033,
+  "c_heard": "1/1",
+  "heard": "soomaaliya afartan iyo shan boqolkiiba caanaha waxaa lada helaa geelta",
+  "all": [
+   [
+    0.033,
+    "s03_0.0_1.wav"
+   ],
+   [
+    0.05,
+    "s03_0.5_1.wav"
+   ],
+   [
+    0.083,
+    "s03_0.0_3.wav"
+   ],
+   [
+    0.25,
+    "s03_0.0_2.wav"
+   ]
+  ]
+ },
+ "s04": {
+  "best": "s04_0.0_3.wav",
+  "score": 0.061,
+  "cer": 0.061,
+  "c_heard": "1/1",
+  "heard": "fitamin sii saddex jeer ayuu ka badan yahay caana haa lo'da",
+  "all": [
+   [
+    0.061,
+    "s04_0.0_3.wav"
+   ],
+   [
+    0.082,
+    "s04_0.5_1.wav"
+   ],
+   [
+    0.122,
+    "s04_0.0_2.wav"
+   ],
+   [
+    0.313,
+    "s04_0.0_1.wav"
+   ]
+  ]
+ },
+ "s06": {
+  "best": "s06_0.0_3.wav",
+  "score": 0.054,
+  "cer": 0.054,
+  "c_heard": "1/1",
+  "heard": "kuma jiro barootiinka ugu weyn ee xasaasiya da caanaha looda keena",
+  "all": [
+   [
+    0.054,
+    "s06_0.0_3.wav"
+   ],
+   [
+    0.071,
+    "s06_0.0_2.wav"
+   ],
+   [
+    0.089,
+    "s06_0.0_1.wav"
+   ],
+   [
+    0.179,
+    "s06_0.5_1.wav"
+   ]
+  ]
+ },
+ "s08": {
+  "best": "s08_0.0_2.wav",
+  "score": 0.015,
+  "cer": 0.015,
+  "c_heard": "1/1",
+  "heard": "laakiin ogow caanaha geela ee aan la karkarin waxay siddi karaan fayraska meers",
+  "all": [
+   [
+    0.015,
+    "s08_0.0_2.wav"
+   ],
+   [
+    0.015,
+    "s08_0.5_1.wav"
+   ],
+   [
+    0.03,
+    "s08_0.0_1.wav"
+   ],
+   [
+    0.226,
+    "s08_0.0_3.wav"
+   ]
+  ]
+ },
+ "s09": {
+  "best": "s09_0.0_1.wav",
+  "score": 0.077,
+  "cer": 0.077,
+  "c_heard": "1/1",
+  "heard": "axayaada caafimaadka aduunka waxay leedahay karkari ama abso kuwa labaas turays gareeyay",
+  "all": [
+   [
+    0.077,
+    "s09_0.0_1.wav"
+   ],
+   [
+    0.077,
+    "s09_0.5_1.wav"
+   ],
+   [
+    0.115,
+    "s09_0.0_3.wav"
+   ],
+   [
+    0.419,
+    "s09_0.0_2.wav"
+   ]
+  ]
+ },
+ "s10": {
+  "best": "s10_0.0_1.wav",
+  "score": 0.0,
+  "cer": 0.0,
+  "c_heard": "1/1",
+  "heard": "karkari oo kuraaxayso dahabka cad waana sababta",
+  "all": [
+   [
+    0.0,
+    "s10_0.0_1.wav"
+   ],
+   [
+    0.024,
+    "s10_0.0_3.wav"
+   ],
+   [
+    0.024,
+    "s10_0.5_1.wav"
+   ],
+   [
+    0.049,
+    "s10_0.0_2.wav"
+   ]
+  ]
+ }
+}

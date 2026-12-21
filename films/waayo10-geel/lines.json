@@ -1,0 +1,48 @@
+[
+ {
+  "id": "s01",
+  "text": "Reer guuraagu waxay ku noolaan karaan bil dhan… caanaha geela oo keliya."
+ },
+ {
+  "id": "s02",
+  "text": "Geelu wuxuu caano ka sameeyaa cunto liidata, si ka fiican xoolo kasta oo kale.",
+  "say": "Geelu wuxuu caano ka sameeyaa: cunto liidata, si ka fiican xoolo kasta oo kale."
+ },
+ {
+  "id": "s03",
+  "text": "Soomaaliya, 45% caanaha waxaa laga helaa geela.",
+  "say": "Soomaaliya, afartan iyo shan boqolkiiba caanaha waxaa laga helaa geela."
+ },
+ {
+  "id": "s04",
+  "text": "Fiitamiin C, saddex jeer ayuu ka badan yahay caanaha lo'da.",
+  "say": "Fiitamiin Sii, saddex jeer ayuu ka badan yahay caanaha lo'da."
+ },
+ {
+  "id": "s05",
+  "text": "Birta iyo fiitamiinnada B ayuu hodan ku yahay.",
+  "say": "Birta iyo fiitamiinnada Bii ayuu hodan ku yahay."
+ },
+ {
+  "id": "s06",
+  "text": "Kuma jiro borootiinka ugu weyn ee xasaasiyadda caanaha lo'da keena,"
+ },
+ {
+  "id": "s07",
+  "text": "sidaas darteed dadka qaarkood way u fududaan kartaa."
+ },
+ {
+  "id": "s08",
+  "text": "Laakiin ogow: caanaha geela ee aan la karkarin waxay sidi karaan fayraska MERS.",
+  "say": "Laakiin ogow: caanaha geela ee aan la karkarin waxay sidi karaan fayraska Meers."
+ },
+ {
+  "id": "s09",
+  "text": "Hay'adda WHO waxay leedahay: karkari ama iibso kuwa la pasteurize-gareeyay.",
+  "say": "Hay'adda Caafimaadka Adduunka waxay leedahay: karkari, ama iibso kuwa la baasturays-gareeyay."
+ },
+ {
+  "id": "s10",
+  "text": "Karkari, oo ku raaxayso dahabka cad… waana sababta…"
+ }
+]
