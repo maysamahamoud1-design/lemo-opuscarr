@@ -1,0 +1,15 @@
+[
+ {"id": "s01", "text": "12 carruur ah, hal daraasad.", "say": "Laba iyo toban carruur ah, hal daraasad."},
+ {"id": "s02", "text": "Malaayiin waalid ayay cabsi gelisay."},
+ {"id": "s03", "text": "Dhakhtar Ingiriis ah ayaa sheegay in tallaalka MMR uu keeno otisam.", "say": "Dhakhtar Ingiriis ah ayaa sheegay in tallaalka Em-Em-Aar uu keeno otisam."},
+ {"id": "s04", "text": "Daraasaddiisa waxaa laga helay been."},
+ {"id": "s05", "text": "Waa la buriyay, shatigiisii dhakhtarnimona waa laga qaaday."},
+ {"id": "s06", "text": "Denmark, daraasad aad u weyn oo carruur ah: kuwa la tallaalay iyo kuwa aan la tallaalin, khatarta otisamku waa isku mid.", "say": "Denmaark, daraasad aad u weyn oo carruur ah: kuwa la tallaalay iyo kuwa aan la tallaalin, khatarta otisamku waa isku mid."},
+ {"id": "s07", "text": "Xiriir ma jiro."},
+ {"id": "s08", "text": "Laakiin cabsidu way faaftay."},
+ {"id": "s09", "text": "Minnesota, tallaalka carruurta Soomaalida aad buu hoos ugu dhacay.", "say": "Minisoota, tallaalka carruurta Soomaalida aad buu hoos ugu dhacay."},
+ {"id": "s10", "text": "Kadib, jadeeco ayaa ku faaftay bulshada."},
+ {"id": "s11", "text": "Otisamku waa xaqiiqo, carruurtuna taageero ayay mudan yihiin."},
+ {"id": "s12", "text": "Laakiin tallaalku sabab ma aha."},
+ {"id": "s13", "text": "Dhammaan waxay ka bilaabatay…", "say": "Dhammaan waxay ka bilaabatay..."}
+]
